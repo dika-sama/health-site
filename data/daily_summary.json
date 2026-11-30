@@ -536,5 +536,41 @@
     "dietaryProtein": 116,
     "dietaryCarbs": 120,
     "dietaryFat": 52
+  },
+  "2026-11-24": {
+    "dietaryKcal": 1711,
+    "dietaryProtein": 144,
+    "dietaryCarbs": 138,
+    "dietaryFat": 56
+  },
+  "2026-11-25": {
+    "dietaryKcal": 2061,
+    "dietaryProtein": 146,
+    "dietaryCarbs": 191,
+    "dietaryFat": 71
+  },
+  "2026-11-26": {
+    "dietaryKcal": 2187,
+    "dietaryProtein": 141,
+    "dietaryCarbs": 215,
+    "dietaryFat": 87
+  },
+  "2026-11-27": {
+    "dietaryKcal": 2043,
+    "dietaryProtein": 154,
+    "dietaryCarbs": 179,
+    "dietaryFat": 72
+  },
+  "2026-11-28": {
+    "dietaryKcal": 1885,
+    "dietaryProtein": 137,
+    "dietaryCarbs": 214,
+    "dietaryFat": 43
+  },
+  "2026-11-29": {
+    "dietaryKcal": 1140,
+    "dietaryProtein": 81,
+    "dietaryCarbs": 148,
+    "dietaryFat": 21
   }
 }
