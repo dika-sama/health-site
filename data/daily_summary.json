@@ -541,36 +541,84 @@
     "dietaryKcal": 1711,
     "dietaryProtein": 144,
     "dietaryCarbs": 138,
-    "dietaryFat": 56
+    "dietaryFat": 56,
+    "steps": 17281,
+    "distance": 11.42,
+    "basalEnergy": 2080.82,
+    "activeEnergy": 506.39,
+    "exerciseMin": 42,
+    "restingHR": 53,
+    "respRate": 15.5,
+    "sleepHours": 6.85
   },
   "2026-11-25": {
     "dietaryKcal": 2061,
     "dietaryProtein": 146,
     "dietaryCarbs": 191,
-    "dietaryFat": 71
+    "dietaryFat": 71,
+    "steps": 29190,
+    "distance": 18.88,
+    "basalEnergy": 2076.3,
+    "activeEnergy": 676.86,
+    "exerciseMin": 66,
+    "restingHR": 62,
+    "respRate": 15.7,
+    "sleepHours": 6.53
   },
   "2026-11-26": {
     "dietaryKcal": 2187,
     "dietaryProtein": 141,
     "dietaryCarbs": 215,
-    "dietaryFat": 87
+    "dietaryFat": 87,
+    "steps": 24351,
+    "distance": 16.08,
+    "basalEnergy": 2086.98,
+    "activeEnergy": 594.91,
+    "exerciseMin": 51,
+    "restingHR": 55,
+    "respRate": 15.9,
+    "sleepHours": 6.13
   },
   "2026-11-27": {
     "dietaryKcal": 2043,
     "dietaryProtein": 154,
     "dietaryCarbs": 179,
-    "dietaryFat": 72
+    "dietaryFat": 72,
+    "steps": 25600,
+    "distance": 16.68,
+    "basalEnergy": 2105.95,
+    "activeEnergy": 617.86,
+    "exerciseMin": 54,
+    "restingHR": 59,
+    "respRate": 15.3,
+    "sleepHours": 6.65
   },
   "2026-11-28": {
     "dietaryKcal": 1885,
     "dietaryProtein": 137,
     "dietaryCarbs": 214,
-    "dietaryFat": 43
+    "dietaryFat": 43,
+    "steps": 27338,
+    "distance": 16.91,
+    "basalEnergy": 2096.26,
+    "activeEnergy": 645.27,
+    "exerciseMin": 45,
+    "restingHR": 59,
+    "respRate": 15.5,
+    "sleepHours": 6.56
   },
   "2026-11-29": {
     "dietaryKcal": 1140,
     "dietaryProtein": 81,
     "dietaryCarbs": 148,
-    "dietaryFat": 21
+    "dietaryFat": 21,
+    "steps": 17889,
+    "distance": 12.12,
+    "basalEnergy": 962.06,
+    "activeEnergy": 200.28,
+    "exerciseMin": 5,
+    "restingHR": 52,
+    "respRate": 15.4,
+    "sleepHours": 5.55
   }
 }
