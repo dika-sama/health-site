@@ -182,6 +182,49 @@
   .draft-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .draft-btn:hover { border-color: #f3caca; }
 
+  /* ===== 数据页:自然周卡片 / 工具栏 / 汇总 / 紧凑表 ===== */
+  .data-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .data-toolbar-group { display: flex; align-items: center; gap: 6px; }
+  .data-toolbar-label { font-size: 12px; color: var(--muted); }
+  .data-toolbar select { border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px; background: var(--card); color: var(--text); font-size: 13px; }
+  .data-view-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .data-view-toggle button { border: none; background: var(--card); padding: 6px 12px; font-size: 12px; cursor: pointer; color: var(--muted); }
+  .data-view-toggle button.active { background: var(--accent); color: #fff; }
+  .data-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .data-summary-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .data-summary-label { font-size: 11px; color: var(--muted); }
+  .data-summary-value { font-size: 17px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .data-week { padding: 12px 14px; }
+  .data-week-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .data-week-days { font-size: 11px; color: var(--muted); margin-left: 8px; }
+  .data-week-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .data-week-chip { font-size: 11px; color: var(--muted); background: #f4f5f9; border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .data-table { font-size: 12px; min-width: 760px; }
+  .data-table th, .data-table td { padding: 7px 8px; vertical-align: top; }
+  .data-group-head th { background: #f7f8fc; color: var(--text); font-size: 11px; text-align: center; border-bottom: 1px solid var(--border); }
+  .data-field-head th { background: #fbfcfe; color: var(--muted); font-size: 10px; text-align: center; font-weight: 500; }
+  .data-table td { border-bottom: 1px solid #f0f1f6; }
+  .data-table tbody tr:hover { background: #fbfcfe; }
+  .data-table tr.data-weekend { background: #fafbfe; }
+  .data-table tr.data-today { box-shadow: inset 3px 0 0 var(--accent); background: #fffafa; }
+  .data-table tr.data-empty-row { opacity: .55; }
+  .data-weekday { color: var(--muted); font-size: 10px; }
+  .data-miss { color: #c2c6d2; }
+  .data-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .data-warn { color: #e08c2f; font-weight: 600; }
+  .data-more { color: var(--muted); }
+  .data-train-cell { min-width: 150px; white-space: normal; }
+  .data-train-badge { display: inline-block; font-size: 10px; line-height: 1.5; border-radius: 5px; padding: 1px 5px; margin-right: 3px; color: #fff; vertical-align: middle; }
+  .data-train-badge.推 { background: #d05656; }
+  .data-train-badge.腿 { background: #e08c2f; }
+  .data-train-badge.拉 { background: #4f7cff; }
+  .data-train-brief { margin-top: 3px; line-height: 1.55; }
+  .data-train-note { margin-top: 3px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .data-note { font-size: 11px; color: var(--muted); max-width: 220px; white-space: normal; }
+  @media (max-width: 720px) {
+    .data-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   /* 知识正文排版 */
   .note-body { font-size: 14px; line-height: 1.75; }
   .note-body .kb-sec { margin-bottom: 16px; }
@@ -311,16 +354,39 @@
     </div>
   </div>
 
-  <!-- ============ 数据页:每日全量汇总(身体/活动/饮食/训练) ============ -->
+  <!-- ============ 数据页:自然周卡片 + 分组紧凑表 + 汇总 ============ -->
   <div class="page" id="page-body">
     <div class="card">
       <h2>📊 每日数据</h2>
-      <div class="hint">按天汇总:身体(手记)+ 活动(Apple 健康)+ 饮食(饮食记录)+ 训练(打卡);「训练」列记录动作/组数明细与备注(色点=训练日:A推红/B腿橙/C拉蓝),空白=当天没练——Review 直接看这里的详细内容</div>
+      <div class="hint">按自然周浏览:身体(手记)+ 活动(Apple 健康)+ 饮食(饮食记录)+ 训练(打卡);缺记录显式留空,训练日带色标(A推红/B腿橙/C拉蓝)。周卡片适合扫读,全量表适合逐格核对。</div>
+      <div class="data-toolbar">
+        <div class="data-toolbar-group">
+          <span class="data-toolbar-label">范围</span>
+          <select id="dataRange">
+            <option value="4w">近 4 周</option>
+            <option value="8w">近 8 周</option>
+            <option value="all">全部</option>
+          </select>
+        </div>
+        <div class="data-toolbar-group">
+          <span class="data-toolbar-label">视图</span>
+          <div class="data-view-toggle" id="dataViewToggle">
+            <button data-mode="weeks">周卡片</button>
+            <button data-mode="table">全量表</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="dataSummary"></div>
+    <div id="dataWeeks"></div>
+    <div class="card" id="dataDenseCard" style="display:none">
+      <h2>📋 全量表</h2>
+      <div class="hint">14 列原始宽表 · 横向滚动 · 热量缺口为派生列</div>
       <div class="scroll">
         <table id="bodyTable">
           <thead><tr>
             <th>日期</th><th>训练</th><th>体重 (kg)</th><th>脂肪量 (kg)</th><th>肌肉量 (kg)</th><th>体脂率 (%)</th><th>肌肉率 (%)</th>
-            <th>活动 (kcal)</th><th>热量 (kcal)</th><th>蛋白质 (g)</th><th>碳水 (g)</th><th>脂肪 (g)</th><th>睡眠 (h)</th><th>备注</th>
+            <th>活动 (kcal)</th><th>热量 (kcal)</th><th>蛋白质 (g)</th><th>碳水 (g)</th><th>脂肪 (g)</th><th>缺口 (kcal)</th><th>睡眠 (h)</th><th>备注</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -847,6 +913,19 @@ function trainBlocks(items) {
   return hit;
 }
 const TRAIN_DAY_LABEL = { 推: 'A 推', 腿: 'B 腿', 拉: 'C 拉' };
+// 训练动作 → 三大块关键词(汇总页散点/数据页色标/Review 共用)
+const TRAIN_KEYS = {
+  推: ['俯卧撑', '卧推', '推举', '臂屈伸', '哑铃飞鸟', '绳索夹胸'],
+  腿: ['蹲', '箭步', '臀桥', '硬拉', '提踵'],
+  拉: ['划船', '弯举', '超人', '反向飞鸟', '支撑划船'],
+};
+// 训练列明细:色点(训练日)+ 动作×组数 + 备注(全量表/历史明细复用)
+function trainDetail(r) {
+  const parts = (r.items || []).map(i => `${i.name}${i.sets > 1 ? '×' + i.sets + '组' : ''}`);
+  const dot = order3.filter(g => trainBlocks(r.items)[g])
+    .map(g => `<span title="${TRAIN_DAY_LABEL[g]}" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${TRAIN_COLORS[g]};margin-right:2px;vertical-align:middle"></span>`).join('');
+  return `<div>${dot}${parts.join(' · ') || '—'}${r.note ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📝 ${r.note}</div>` : ''}</div>`;
+}
 // 训练日 → y 值;同一训练日可多块,则各值各一个点
 const TRAIN_Y = { 推: 1, 腿: 2, 拉: 3 };
 function renderTrainingChart(trainLog) {
@@ -902,43 +981,272 @@ function renderTrainingChart(trainLog) {
   });
 }
 
-/* ---------- 表格页:每日全量汇总(身体+活动+饮食+训练) ---------- */
-// 训练列明细:色点(训练日)+ 动作×组数 + 备注(便于后期 Review 直接看)
-function trainDetail(r) {
-  const parts = (r.items || []).map(i => `${i.name}${i.sets > 1 ? '×' + i.sets + '组' : ''}`);
-  const dot = order3.filter(g => trainBlocks(r.items)[g])
-    .map(g => `<span title="${TRAIN_DAY_LABEL[g]}" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${TRAIN_COLORS[g]};margin-right:2px;vertical-align:middle"></span>`).join('');
-  return `<div>${dot}${parts.join(' · ') || '—'}${r.note ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">📝 ${r.note}</div>` : ''}</div>`;
+/* ---------- 数据页:自然周卡片 + 分组紧凑表 + 汇总 + 范围/视图切换 ---------- */
+// 设计目标:把 14 列宽表拆成「自然周」单元,每天按身体/活动/饮食/缺口/训练分组,
+// 缺记录显式留空,周末/今日/训练日可扫读;保留全量表给需要逐格核对的人。
+const DATA_STATE = { range: '4w', mode: 'weeks', loaded: false };
+let DATA_CTX = null;
+const DATA_WEEKDAY_OK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+function dataLoadState() {
+  if (DATA_STATE.loaded) return;
+  DATA_STATE.loaded = true;
+  try {
+    const s = JSON.parse(localStorage.getItem('healthsite_data_view_v1') || '{}') || {};
+    if (s.range === '8w' || s.range === 'all') DATA_STATE.range = s.range;
+    if (s.mode === 'table') DATA_STATE.mode = 'table';
+  } catch (e) {}
 }
-// 训练块 → 颜色:推=红 腿=橙 拉=蓝;由动作名关键词判定
-const TRAIN_KEYS = {
-  推: ['俯卧撑', '卧推', '推举', '臂屈伸', '飞鸟'],
-  腿: ['蹲', '箭步', '臀桥', '硬拉', '提踵'],
-  拉: ['划船', '弯举', '超人', '反向飞鸟', '支撑划船'],
-};
-function renderTable(rowsRaw, daily, trainLog) {
+function dataSaveState() {
+  try { localStorage.setItem('healthsite_data_view_v1', JSON.stringify({ range: DATA_STATE.range, mode: DATA_STATE.mode })); } catch (e) {}
+}
+function dataMonday(dt) {
+  const d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  const day = d.getDay();
+  d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+  return d;
+}
+function dataSunday(dt) { const d = dataMonday(dt); d.setDate(d.getDate() + 6); return d; }
+function dataShift(dt, days) { const d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); d.setDate(d.getDate() + days); return d; }
+function dataDatesBetween(from, to) {
+  const out = [];
+  const d = new Date(from + 'T00:00:00');
+  const end = new Date(to + 'T00:00:00');
+  while (d <= end) { out.push(fmtLocal(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+function dataWeekdayOf(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return DATA_WEEKDAY_OK[d.getDay()];
+}
+function dataMean(vals) {
+  const xs = vals.filter(v => v != null && isFinite(v));
+  return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+}
+function dataMiss() { return '<span class="data-miss">—</span>'; }
+function dataCell(v, unit, warnLow, warnHigh) {
+  if (v == null || v === '') return dataMiss();
+  let cls = '';
+  if (warnLow != null && v < warnLow) cls = ' data-warn';
+  if (warnHigh != null && v > warnHigh) cls = ' data-warn';
+  return '<span class="data-num' + cls + '">' + fmt(v) + (unit || '') + '</span>';
+}
+function dataDelta(v) {
+  if (v == null) return '';
+  const cls = v < 0 ? 'good' : (v > 0 ? 'bad' : '');
+  return ' <span class="delta ' + cls + '">' + (v > 0 ? '+' : '') + fmt(v) + '</span>';
+}
+function dataTrainBadges(t) {
+  const hit = trainBlocks(t.items || []);
+  return order3.filter(g => hit[g]).map(g => '<span class="data-train-badge ' + g + '">' + TRAIN_DAY_LABEL[g] + '</span>').join('');
+}
+function dataTrainBrief(t) {
+  const parts = (t.items || []).map(i => i.name + (i.sets > 1 ? '×' + i.sets + '组' : ''));
+  if (!parts.length) return '';
+  const shown = parts.slice(0, 4);
+  return shown.join(' · ') + (parts.length > shown.length ? ' <span class="data-more">+' + (parts.length - shown.length) + '</span>' : '');
+}
+function dataWeeksInRange(allDates, range) {
+  allDates = allDates.slice().sort();
+  if (!allDates.length) return [];
+  const latest = new Date(allDates[allDates.length - 1] + 'T00:00:00');
+  const earliest = new Date(allDates[0] + 'T00:00:00');
+  let fromMonday;
+  if (range === 'all') fromMonday = dataMonday(earliest);
+  else if (range === '8w') fromMonday = dataShift(dataMonday(latest), -49);
+  else fromMonday = dataShift(dataMonday(latest), -21);
+  const to = latest;
+  const out = [];
+  let cur = fromMonday;
+  while (cur <= to) {
+    const sun = dataSunday(cur);
+    const from = fmtLocal(cur);
+    const end = fmtLocal(sun < to ? sun : to);
+    out.push({ from: from, to: end });
+    cur = dataShift(cur, 7);
+  }
+  return out;
+}
+function renderDataToolbar() {
+  const rangeSel = document.getElementById('dataRange');
+  if (rangeSel) {
+    rangeSel.value = DATA_STATE.range;
+    rangeSel.onchange = function () {
+      DATA_STATE.range = rangeSel.value;
+      dataSaveState();
+      renderDataPage();
+    };
+  }
+  document.querySelectorAll('#dataViewToggle button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === DATA_STATE.mode);
+    btn.onclick = function () {
+      DATA_STATE.mode = btn.dataset.mode;
+      dataSaveState();
+      renderDataPage();
+    };
+  });
+}
+function renderDataSummary(rows, daily, trainLog, from, to) {
+  const el = document.getElementById('dataSummary');
+  if (!el) return;
+  const body = rows.filter(r => r.date >= from && r.date <= to);
+  const before = rows.filter(r => r.date < from);
+  let weight = null;
+  if (body.length && before.length) weight = body[body.length - 1].weight - before[before.length - 1].weight;
+  else if (body.length >= 2) weight = body[body.length - 1].weight - body[0].weight;
+  const trainCount = (trainLog || []).filter(r => r.date >= from && r.date <= to).length;
+  const sleep = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].sleepHours));
+  const kcal = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].dietaryKcal));
+  const protein = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].dietaryProtein));
+  const bodyDays = body.length;
+  const chips = [
+    ['数据天数', bodyDays + ' 天'],
+    ['体重变化', weight == null ? '—' : (weight > 0 ? '+' : '') + fmt(weight) + ' kg'],
+    ['训练', trainCount + ' 次'],
+    ['平均睡眠', sleep == null ? '—' : fmt(sleep) + ' h'],
+    ['平均热量', kcal == null ? '—' : fmt(kcal) + ' kcal'],
+    ['平均蛋白', protein == null ? '—' : fmt(protein) + ' g'],
+  ];
+  el.innerHTML = '<div class="data-summary-grid">' + chips.map(c =>
+    '<div class="data-summary-item"><div class="data-summary-label">' + c[0] + '</div><div class="data-summary-value">' + c[1] + '</div></div>').join('') + '</div>';
+}
+function renderDataWeeks(rowsRaw, daily, trainLog, from, to) {
+  const host = document.getElementById('dataWeeks');
+  if (!host) return;
+  const weeks = [];
+  let cur = new Date(from + 'T00:00:00');
+  const end = new Date(to + 'T00:00:00');
+  while (cur <= end) {
+    const sun = dataSunday(cur);
+    weeks.push({ from: fmtLocal(cur), to: fmtLocal(sun < end ? sun : end) });
+    cur = dataShift(cur, 7);
+  }
+  const rows = rowsRaw.map(derived);
+  const byDate = {};
+  rows.forEach(r => { byDate[r.date] = r; });
+  const trainByDate = {};
+  (trainLog || []).forEach(r => { trainByDate[r.date] = r; });
+  const day = (d) => daily[d] || {};
+  // 日间体重差:相对上一条身体记录(全量,不受范围裁剪影响)
+  const sortedBody = rowsRaw.slice().map(derived).sort((a, b) => a.date < b.date ? -1 : 1);
+  const prevWeight = {};
+  let prev = null;
+  sortedBody.forEach(r => { prevWeight[r.date] = prev; prev = r.weight; });
+  const today = fmtLocal(new Date());
+  let html = '';
+  weeks.forEach(wk => {
+    const days = dataDatesBetween(wk.from, wk.to);
+    const bodyIn = days.map(d => byDate[d]).filter(Boolean);
+    const before = sortedBody.filter(r => r.date < wk.from);
+    let weightChange = null;
+    if (bodyIn.length && before.length) weightChange = bodyIn[bodyIn.length - 1].weight - before[before.length - 1].weight;
+    else if (bodyIn.length >= 2) weightChange = bodyIn[bodyIn.length - 1].weight - bodyIn[0].weight;
+    const sessions = days.map(d => trainByDate[d]).filter(Boolean);
+    const sleepAvg = dataMean(days.map(d => day(d).sleepHours));
+    const kcalAvg = dataMean(days.map(d => day(d).dietaryKcal));
+    const proteinAvg = dataMean(days.map(d => day(d).dietaryProtein));
+    const sleepHit = days.filter(d => day(d).sleepHours != null && day(d).sleepHours >= 7).length;
+    const chips = [];
+    chips.push('<span class="data-week-chip">体重 ' + (weightChange == null ? '—' : (weightChange > 0 ? '+' : '') + fmt(weightChange) + 'kg') + '</span>');
+    chips.push('<span class="data-week-chip">训练 ' + sessions.length + ' 次</span>');
+    chips.push('<span class="data-week-chip">睡眠 ' + (sleepAvg == null ? '—' : fmt(sleepAvg) + 'h · ' + sleepHit + '/' + days.length) + '</span>');
+    chips.push('<span class="data-week-chip">热量 ' + (kcalAvg == null ? '—' : fmt(kcalAvg)) + '</span>');
+    chips.push('<span class="data-week-chip">蛋白 ' + (proteinAvg == null ? '—' : fmt(proteinAvg) + 'g') + '</span>');
+    html += '<div class="card data-week"><div class="data-week-head"><div><b>' + wk.from.slice(5) + ' ~ ' + wk.to.slice(5) + '</b>' +
+      '<span class="data-week-days">' + days.length + ' 天</span></div><div class="data-week-chips">' + chips.join('') + '</div></div>';
+    html += '<div class="scroll"><table class="data-table"><thead>' +
+      '<tr class="data-group-head"><th rowspan="2">日期</th><th colspan="2">身体成分</th><th colspan="2">活动</th><th colspan="4">饮食</th><th rowspan="2">缺口</th><th rowspan="2">训练</th><th rowspan="2">备注</th></tr>' +
+      '<tr class="data-field-head"><th>体重</th><th>体脂率</th><th>活动</th><th>睡眠</th><th>热量</th><th>蛋白</th><th>碳水</th><th>脂肪</th></tr></thead><tbody>';
+    days.forEach(d => {
+      const r = byDate[d] || {};
+      const s = day(d);
+      const t = trainByDate[d];
+      const isToday = d === today;
+      const isWeekend = [0, 6].indexOf(new Date(d + 'T00:00:00').getDay()) >= 0;
+      const hasAny = (r.weight != null) || (s.activeEnergy != null) || (s.dietaryKcal != null) || t;
+      const trCls = (isToday ? ' data-today' : '') + (isWeekend ? ' data-weekend' : '') + (hasAny ? '' : ' data-empty-row');
+      const weightDelta = prevWeight[d] == null ? null : r.weight - prevWeight[d];
+      const gap = (s.basalEnergy != null && s.activeEnergy != null && s.dietaryKcal != null)
+        ? Math.round(s.basalEnergy + s.activeEnergy - s.dietaryKcal) : null;
+      const trainHtml = t
+        ? '<div class="data-train-cell">' + dataTrainBadges(t) + '<div class="data-train-brief">' + dataTrainBrief(t) + '</div>' +
+          (t.note ? '<div class="data-train-note">📝 ' + escHtml(t.note) + '</div>' : '') + '</div>'
+        : dataMiss();
+      const note = r.note || (t ? '' : '');
+      html += '<tr class="' + trCls.trim() + '">' +
+        '<td><b>' + d.slice(5) + '</b><br><small class="data-weekday">' + dataWeekdayOf(d) + '</small></td>' +
+        '<td>' + (r.weight == null ? dataMiss() : '<span class="data-num">' + fmt(r.weight) + '</span>' + dataDelta(weightDelta)) + '</td>' +
+        '<td>' + (r.bodyFat == null ? dataMiss() : '<span class="data-num">' + fmt(r.bodyFat, 1) + '%</span>') + '</td>' +
+        '<td>' + dataCell(s.activeEnergy, ' kcal') + '</td>' +
+        '<td>' + dataCell(s.sleepHours, 'h', 7) + '</td>' +
+        '<td>' + dataCell(s.dietaryKcal, '', null, 2050) + '</td>' +
+        '<td>' + dataCell(s.dietaryProtein, 'g', 120) + '</td>' +
+        '<td>' + dataCell(s.dietaryCarbs, 'g', null, 220) + '</td>' +
+        '<td>' + dataCell(s.dietaryFat, 'g', null, 65) + '</td>' +
+        '<td>' + (gap == null ? dataMiss() : '<span class="data-num' + (gap < 500 ? ' data-warn' : '') + '">' + gap + '</span>') + '</td>' +
+        '<td class="data-train-td">' + trainHtml + '</td>' +
+        '<td class="data-note">' + escHtml(note) + '</td>' +
+        '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  });
+  host.innerHTML = html || '<div class="card empty">范围内暂无数据</div>';
+  const dense = document.getElementById('dataDenseCard');
+  if (dense) dense.style.display = DATA_STATE.mode === 'table' ? '' : 'none';
+  host.style.display = DATA_STATE.mode === 'weeks' ? '' : 'none';
+}
+function renderDenseTable(rowsRaw, daily, trainLog, from, to) {
   const tb = document.querySelector('#bodyTable tbody');
+  if (!tb) return;
   const rows = rowsRaw.map(derived);
   const trainByDate = {};
   (trainLog || []).forEach(r => { trainByDate[r.date] = r; });
-  const allDates = [...new Set([...rows.map(r => r.date), ...Object.keys(daily), ...Object.keys(trainByDate)])].sort().reverse();
+  const allDates = [].concat.apply([], [rows.map(r => r.date), Object.keys(daily), Object.keys(trainByDate)])
+    .filter(d => d >= from && d <= to).filter((v, i, a) => a.indexOf(v) === i).sort().reverse();
   const rowOf = (d) => rows.find(r => r.date === d);
   const day = (d) => daily[d] || {};
   tb.innerHTML = allDates.map(d => {
     const r = rowOf(d) || {};
     const s = day(d);
     const t = trainByDate[d];
-    return `<tr>
-      <td>${d}</td>
-      <td style="white-space:normal;min-width:180px">${t ? trainDetail(t) : ''}</td>
-      <td class="num">${fmt(r.weight)}</td><td class="num">${fmt(r.fatMass)}</td><td class="num">${fmt(r.muscleMass)}</td>
-      <td class="num">${r.fatMass ? fmt(r.bodyFat, 1) : ''}</td><td class="num">${r.muscleMass ? fmt(r.muscle, 1) : ''}</td>
-      <td class="num">${fmt(s.activeEnergy)}</td><td class="num">${fmt(s.dietaryKcal)}</td>
-      <td class="num">${fmt(s.dietaryProtein)}</td><td class="num">${fmt(s.dietaryCarbs)}</td><td class="num">${fmt(s.dietaryFat)}</td><td class="num">${fmt(s.sleepHours)}</td>
-      <td>${r.note || ''}</td>
-    </tr>`;
+    const gap = (s.basalEnergy != null && s.activeEnergy != null && s.dietaryKcal != null)
+      ? Math.round(s.basalEnergy + s.activeEnergy - s.dietaryKcal) : null;
+    return '<tr>' +
+      '<td>' + d + '</td>' +
+      '<td style="white-space:normal;min-width:180px">' + (t ? trainDetail(t) : '') + '</td>' +
+      '<td class="num">' + fmt(r.weight) + '</td><td class="num">' + fmt(r.fatMass) + '</td><td class="num">' + fmt(r.muscleMass) + '</td>' +
+      '<td class="num">' + (r.fatMass ? fmt(r.bodyFat, 1) : '') + '</td><td class="num">' + (r.muscleMass ? fmt(r.muscle, 1) : '') + '</td>' +
+      '<td class="num">' + fmt(s.activeEnergy) + '</td><td class="num">' + fmt(s.dietaryKcal) + '</td>' +
+      '<td class="num">' + fmt(s.dietaryProtein) + '</td><td class="num">' + fmt(s.dietaryCarbs) + '</td><td class="num">' + fmt(s.dietaryFat) + '</td>' +
+      '<td class="num">' + fmt(gap) + '</td><td class="num">' + fmt(s.sleepHours) + '</td>' +
+      '<td>' + escHtml(r.note || '') + '</td>' +
+      '</tr>';
   }).join('');
 }
+function renderDataPage(rowsRaw, daily, trainLog) {
+  if (arguments.length >= 3) DATA_CTX = { rowsRaw: rowsRaw, daily: daily, trainLog: trainLog };
+  if (!DATA_CTX) return;
+  rowsRaw = DATA_CTX.rowsRaw || [];
+  daily = DATA_CTX.daily || {};
+  trainLog = DATA_CTX.trainLog || [];
+  dataLoadState();
+  const allDates = [].concat.apply([], [rowsRaw.map(r => r.date), Object.keys(daily), (trainLog || []).map(r => r.date)])
+    .filter((v, i, a) => a.indexOf(v) === i).sort();
+  renderDataToolbar();
+  if (!allDates.length) {
+    document.getElementById('dataSummary').innerHTML = '<div class="empty">暂无数据</div>';
+    document.getElementById('dataWeeks').innerHTML = '';
+    return;
+  }
+  const latest = allDates[allDates.length - 1];
+  const weeks = dataWeeksInRange(allDates, DATA_STATE.range);
+  const from = weeks.length ? weeks[0].from : latest;
+  const to = weeks.length ? weeks[weeks.length - 1].to : latest;
+  renderDataSummary(rowsRaw, daily, trainLog, from, to);
+  if (DATA_STATE.mode === 'weeks') renderDataWeeks(rowsRaw, daily, trainLog, from, to);
+  else renderDenseTable(rowsRaw, daily, trainLog, from, to);
+}
+
 
 /* ---------- 知识库:左列表 + 右正文 ---------- */
 function renderNotes(items) {
@@ -1944,7 +2252,7 @@ function renderReview(rows, daily, goals, trainLog, training) {
       document.getElementById('updated').textContent = '图表库未加载(网络受限),表格数据不受影响';
     }
 
-    step('table', () => renderTable(rows, daily, trainLog));
+    step('table', () => renderDataPage(rows, daily, trainLog));
     step('trainChart', () => renderTrainingChart(trainLog));
     step('review', () => renderReview(rows, daily, goals, trainLog, training));
     step('notes', () => renderNotes(knowledge));
