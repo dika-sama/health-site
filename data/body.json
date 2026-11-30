@@ -191,22 +191,50 @@
   {
     "date": "2026-11-24",
     "weight": 84.85,
-    "fatMass": 22.75,
+    "fatMass": 22.7,
     "muscleMass": 58.8,
     "note": ""
   },
   {
     "date": "2026-11-25",
     "weight": 85.15,
-    "fatMass": 22.65,
+    "fatMass": 22.6,
     "muscleMass": 59.1,
     "note": ""
   },
   {
+    "date": "2026-11-26",
+    "weight": 85.45,
+    "fatMass": 22.9,
+    "muscleMass": 59.2,
+    "note": ""
+  },
+  {
+    "date": "2026-11-27",
+    "weight": 85.35,
+    "fatMass": 22.7,
+    "muscleMass": 59.2,
+    "note": ""
+  },
+  {
     "date": "2026-11-28",
-    "weight": 85.3,
-    "fatMass": 23.05,
-    "muscleMass": 58.95,
+    "weight": 85.1,
+    "fatMass": 22.6,
+    "muscleMass": 59.1,
     "note": "体脂率27.0%(自报),较11/25的26.6%回升;11/28晚A推训练后次日晨测,糖原/水分回填为主"
+  },
+  {
+    "date": "2026-11-29",
+    "weight": 85.7,
+    "fatMass": 23.1,
+    "muscleMass": 59.3,
+    "note": ""
+  },
+  {
+    "date": "2026-11-30",
+    "weight": 85.0,
+    "fatMass": 22.6,
+    "muscleMass": 59.1,
+    "note": ""
   }
 ]
