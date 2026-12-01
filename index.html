@@ -477,7 +477,7 @@
   <div class="page" id="page-training">
     <div class="card">
       <h2>📅 ABC 课表</h2>
-      <div class="hint">点课表卡 → 下方只显示当天肌群;再点一次显示全部。选器械后课表自动切换版本</div>
+      <div class="hint">点课表卡 → 下方只显示该课表肌群;再点一次显示全部。选器械后课表自动切换版本。不绑定星期几,练哪个选哪个</div>
       <div id="sessionsBox"></div>
     </div>
     <div class="card" id="libraryCard">
@@ -1326,10 +1326,8 @@ function renderTraining(training) {
   training.groups.forEach(g => (g.variants || []).forEach(v => { variantById[v.id] = v; }));
   const sessionById = {};
   (training.sessions || []).forEach(s => { sessionById[s.id] = s; });
-  const weekday = '周' + '日一二三四五六'[new Date().getDay()];
-  // 默认选中今天对应的课表(周日/无匹配则显示全部)
-  const todaySession = (training.sessions || []).find(s => (s.day || '').indexOf(weekday) >= 0);
-  let selectedSession = todaySession ? todaySession.id : 'all';
+  // 不再绑定星期几:默认显示全部课表,用户点选本次要练的分化
+  let selectedSession = 'all';
   // 课表动作解析:指定器械时优先 byMode;modes 限定该动作适用的器械
   function resolveVariant(item, useMode) {
     if (!item) return null;
@@ -1375,14 +1373,12 @@ function renderTraining(training) {
         const v = resolveVariant(item, mode);
         return sum + (v ? (parseInt(v.sets, 10) || 0) : 0);
       }, 0);
-      const today = (s.day || '').indexOf(weekday) >= 0;
       const selected = selectedSession !== 'all' && selectedSession === s.id;
-      return `<div class="session-card${today ? ' today' : ''}${selected ? ' selected' : ''}" data-sid="${s.id}">
+      return `<div class="session-card${selected ? ' selected' : ''}" data-sid="${s.id}">
         <div class="session-head">
           <span class="session-badge">${s.id}</span>
           <span class="session-title">${s.title || ''}</span>
-          ${today ? '<span class="session-today">今天</span>' : ''}
-          <span class="session-day">${s.day || ''}${total ? ' · ' + total + ' 组' : ''}</span>
+          <span class="session-day">${total ? total + ' 组' : ''}</span>
         </div>
         ${rows}
       </div>`;
@@ -1482,7 +1478,7 @@ function renderTraining(training) {
     };
   }
   document.getElementById('trainingRules').innerHTML = `<ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
-    <li><b>ABC 分组:</b>A推(周一)→B腿(周三)→C拉(周五/周六),正好错开 ≥48h;缺了就跳过,不顺延堆积</li>
+    <li><b>ABC 分组:</b>A推/B腿/C拉 三选一,不绑定星期几;同一肌群两次训练间隔 ≥48h 即可,练哪个选哪个,缺了不顺延堆积</li>
     <li><b>强度判断:</b>每组做到「还能再做 2 次」(2-3 RIR)就停下;能轻松做满上限次数,下次加难度/加 2.5kg</li>
     <li><b>酸痛判读:</b>新动作后 24-48h 的酸痛(DOMS)= 正常,不作为加练理由;关节刺痛 = 停,肌肉酸痛 = 可轻量继续</li>
     <li><b>进退标准:</b>动作能标准做满上限 → 升级难度;做不到下限 → 降级难度,动作质量优先于次数</li>
