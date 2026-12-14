@@ -120,7 +120,7 @@
   .review-nav-mid { text-align: center; flex: 1; min-width: 0; }
   .review-nav-range { font-size: 16px; font-weight: 700; }
   .review-nav-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .quality-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .quality-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 720px) { .quality-grid { grid-template-columns: repeat(2, 1fr); } }
   .quality-col { min-width: 0; }
   .quality-head { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
@@ -332,7 +332,7 @@
     <button class="page-tab" data-page="notes">知识库</button>
     <button class="page-tab" data-page="review">Review</button>
     <button class="page-tab" data-page="training">训练</button>
-    <button class="page-tab" data-page="diet">饮食</button>
+    <button class="page-tab" data-page="diet">饮食参考</button>
     <button class="page-tab" data-page="settings">设置</button>
   </div>
 
@@ -348,17 +348,14 @@
       <div class="row-head"><h2>🏋️ 训练打卡</h2><div class="hint" id="hint-training">A推=1 · B腿=2 · C拉=3,未训练日无点;与上方图表同一时间轴</div></div>
       <div class="chart-box"><canvas id="chart-training"></canvas></div>
     </div>
-    <div class="chart-row" id="macroRow" style="display:none">
-      <div class="row-head"><h2>🥗 供能比 (%)</h2><div class="hint" id="hint-macro">每日三大营养素供能占比,阴影 = 合理区间</div></div>
-      <div class="chart-box"><canvas id="chart-macro"></canvas></div>
-    </div>
+    <!-- 饮食评价已停用:供能比等图表撤下,历史饮食数据与饮食参考页保留 -->
   </div>
 
   <!-- ============ 数据页:自然周卡片 + 分组紧凑表 + 汇总 ============ -->
   <div class="page" id="page-body">
     <div class="card">
       <h2>📊 每日数据</h2>
-      <div class="hint">按自然周浏览:身体(手记)+ 活动(Apple 健康)+ 饮食(饮食记录)+ 训练(打卡);缺记录显式留空,训练日带色标(A推红/B腿橙/C拉蓝)。周卡片适合扫读,全量表适合逐格核对。</div>
+      <div class="hint">按自然周浏览:锻炼数据(活动 + 训练打卡)、身体数据(体重/体脂/睡眠)、饮食数据(历史记录,仅作参考)。当前重点展示锻炼与身体;缺记录显式留空。</div>
       <div class="data-toolbar">
         <div class="data-toolbar-group">
           <span class="data-toolbar-label">范围</span>
@@ -381,13 +378,13 @@
     <div id="dataWeeks"></div>
     <div class="card" id="dataDenseCard" style="display:none">
       <h2>📋 全量表</h2>
-      <div class="hint">14 列原始宽表 · 横向滚动 · 热量缺口为派生列</div>
+      <div class="hint">原始数据按锻炼 / 身体 / 饮食分类 · 横向滚动 · 饮食仅作参考</div>
       <div class="scroll">
         <table id="bodyTable">
-          <thead><tr>
-            <th>日期</th><th>训练</th><th>体重 (kg)</th><th>脂肪量 (kg)</th><th>肌肉量 (kg)</th><th>体脂率 (%)</th><th>肌肉率 (%)</th>
-            <th>活动 (kcal)</th><th>热量 (kcal)</th><th>蛋白质 (g)</th><th>碳水 (g)</th><th>脂肪 (g)</th><th>缺口 (kcal)</th><th>睡眠 (h)</th><th>备注</th>
-          </tr></thead>
+          <thead>
+            <tr class="data-group-head"><th rowspan="2">日期</th><th colspan="2">锻炼数据</th><th colspan="6">身体数据</th><th colspan="4">饮食数据(参考)</th><th rowspan="2">备注</th></tr>
+            <tr class="data-field-head"><th>训练</th><th>活动 (kcal)</th><th>体重 (kg)</th><th>脂肪量 (kg)</th><th>肌肉量 (kg)</th><th>体脂率 (%)</th><th>肌肉率 (%)</th><th>睡眠 (h)</th><th>热量 (kcal)</th><th>蛋白质 (g)</th><th>碳水 (g)</th><th>脂肪 (g)</th></tr>
+          </thead>
           <tbody></tbody>
         </table>
       </div>
@@ -440,8 +437,8 @@
           <div id="reviewResult"></div>
         </div>
         <div class="card">
-          <h2>🎯 行为六维</h2>
-          <div class="hint" id="reviewBehaviorHint">自然周均值 + 达标率 + 较上期 · 绿≥70% / 黄40-70% / 红&lt;40%</div>
+          <h2>🎯 运动与恢复</h2>
+          <div class="hint" id="reviewBehaviorHint">活动 + 睡眠的自然周均值与达标率 · 饮食仅作参考,不参与评价</div>
           <div id="reviewBehavior"></div>
         </div>
         <div class="card">
@@ -503,11 +500,11 @@
     </div>
   </div>
 
-  <!-- ============ 饮食页:三餐 + 饮食规则 ============ -->
+  <!-- ============ 饮食参考:保留知识与历史数据,不作当前任务/评价门槛 ============ -->
   <div class="page" id="page-diet">
     <div class="card">
       <h2>🍽️ 三餐怎么吃</h2>
-      <div class="hint">配平目标:蛋白 120-140g / 碳水 220g / 脂肪 65g ≈ 1950-2050 kcal;先定蛋白,再配主食和菜</div>
+      <div class="hint">参考目标:蛋白 120-140g / 碳水 220g / 脂肪 65g ≈ 1950-2050 kcal。此页保留饮食知识,供以后增肌期参考;当前不是记录任务,也不参与复盘达标评价。</div>
       <div class="scroll"><table id="mealTable">
         <thead><tr><th>餐次</th><th>蛋白</th><th>热量</th><th>建议吃什么</th><th>替换 / 避雷</th></tr></thead>
         <tbody></tbody>
@@ -982,7 +979,7 @@ function renderTrainingChart(trainLog) {
 }
 
 /* ---------- 数据页:自然周卡片 + 分组紧凑表 + 汇总 + 范围/视图切换 ---------- */
-// 设计目标:把 14 列宽表拆成「自然周」单元,每天按身体/活动/饮食/缺口/训练分组,
+// 设计目标:把原始宽表拆成「自然周」单元,每天按锻炼/身体/饮食三类数据分组,
 // 缺记录显式留空,周末/今日/训练日可扫读;保留全量表给需要逐格核对的人。
 const DATA_STATE = { range: '4w', mode: 'weeks', loaded: false };
 let DATA_CTX = null;
@@ -1096,16 +1093,12 @@ function renderDataSummary(rows, daily, trainLog, from, to) {
   else if (body.length >= 2) weight = body[body.length - 1].weight - body[0].weight;
   const trainCount = (trainLog || []).filter(r => r.date >= from && r.date <= to).length;
   const sleep = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].sleepHours));
-  const kcal = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].dietaryKcal));
-  const protein = dataMean(Object.keys(daily).filter(d => d >= from && d <= to).map(d => daily[d].dietaryProtein));
   const bodyDays = body.length;
   const chips = [
     ['数据天数', bodyDays + ' 天'],
     ['体重变化', weight == null ? '—' : (weight > 0 ? '+' : '') + fmt(weight) + ' kg'],
     ['训练', trainCount + ' 次'],
     ['平均睡眠', sleep == null ? '—' : fmt(sleep) + ' h'],
-    ['平均热量', kcal == null ? '—' : fmt(kcal) + ' kcal'],
-    ['平均蛋白', protein == null ? '—' : fmt(protein) + ' g'],
   ];
   el.innerHTML = '<div class="data-summary-grid">' + chips.map(c =>
     '<div class="data-summary-item"><div class="data-summary-label">' + c[0] + '</div><div class="data-summary-value">' + c[1] + '</div></div>').join('') + '</div>';
@@ -1143,31 +1136,25 @@ function renderDataWeeks(rowsRaw, daily, trainLog, from, to) {
     else if (bodyIn.length >= 2) weightChange = bodyIn[bodyIn.length - 1].weight - bodyIn[0].weight;
     const sessions = days.map(d => trainByDate[d]).filter(Boolean);
     const sleepAvg = dataMean(days.map(d => day(d).sleepHours));
-    const kcalAvg = dataMean(days.map(d => day(d).dietaryKcal));
-    const proteinAvg = dataMean(days.map(d => day(d).dietaryProtein));
     const sleepHit = days.filter(d => day(d).sleepHours != null && day(d).sleepHours >= 7).length;
     const chips = [];
     chips.push('<span class="data-week-chip">体重 ' + (weightChange == null ? '—' : (weightChange > 0 ? '+' : '') + fmt(weightChange) + 'kg') + '</span>');
     chips.push('<span class="data-week-chip">训练 ' + sessions.length + ' 次</span>');
     chips.push('<span class="data-week-chip">睡眠 ' + (sleepAvg == null ? '—' : fmt(sleepAvg) + 'h · ' + sleepHit + '/' + days.length) + '</span>');
-    chips.push('<span class="data-week-chip">热量 ' + (kcalAvg == null ? '—' : fmt(kcalAvg)) + '</span>');
-    chips.push('<span class="data-week-chip">蛋白 ' + (proteinAvg == null ? '—' : fmt(proteinAvg) + 'g') + '</span>');
     html += '<div class="card data-week"><div class="data-week-head"><div><b>' + wk.from.slice(5) + ' ~ ' + wk.to.slice(5) + '</b>' +
       '<span class="data-week-days">' + days.length + ' 天</span></div><div class="data-week-chips">' + chips.join('') + '</div></div>';
     html += '<div class="scroll"><table class="data-table"><thead>' +
-      '<tr class="data-group-head"><th rowspan="2">日期</th><th colspan="2">身体成分</th><th colspan="2">活动</th><th colspan="4">饮食</th><th rowspan="2">缺口</th><th rowspan="2">训练</th><th rowspan="2">备注</th></tr>' +
-      '<tr class="data-field-head"><th>体重</th><th>体脂率</th><th>活动</th><th>睡眠</th><th>热量</th><th>蛋白</th><th>碳水</th><th>脂肪</th></tr></thead><tbody>';
+      '<tr class="data-group-head"><th rowspan="2">日期</th><th colspan="2">锻炼数据</th><th colspan="3">身体数据</th><th colspan="4">饮食数据(参考)</th><th rowspan="2">备注</th></tr>' +
+      '<tr class="data-field-head"><th>活动</th><th>训练</th><th>体重</th><th>体脂率</th><th>睡眠</th><th>热量</th><th>蛋白</th><th>碳水</th><th>脂肪</th></tr></thead><tbody>';
     days.forEach(d => {
       const r = byDate[d] || {};
       const s = day(d);
       const t = trainByDate[d];
       const isToday = d === today;
       const isWeekend = [0, 6].indexOf(new Date(d + 'T00:00:00').getDay()) >= 0;
-      const hasAny = (r.weight != null) || (s.activeEnergy != null) || (s.dietaryKcal != null) || t;
+      const hasAny = (r.weight != null) || (s.activeEnergy != null) || (s.sleepHours != null) || (s.dietaryKcal != null) || t;
       const trCls = (isToday ? ' data-today' : '') + (isWeekend ? ' data-weekend' : '') + (hasAny ? '' : ' data-empty-row');
       const weightDelta = prevWeight[d] == null ? null : r.weight - prevWeight[d];
-      const gap = (s.basalEnergy != null && s.activeEnergy != null && s.dietaryKcal != null)
-        ? Math.round(s.basalEnergy + s.activeEnergy - s.dietaryKcal) : null;
       const trainHtml = t
         ? '<div class="data-train-cell">' + dataTrainBadges(t) + '<div class="data-train-brief">' + dataTrainBrief(t) + '</div>' +
           (t.note ? '<div class="data-train-note">📝 ' + escHtml(t.note) + '</div>' : '') + '</div>'
@@ -1175,16 +1162,15 @@ function renderDataWeeks(rowsRaw, daily, trainLog, from, to) {
       const note = r.note || (t ? '' : '');
       html += '<tr class="' + trCls.trim() + '">' +
         '<td><b>' + d.slice(5) + '</b><br><small class="data-weekday">' + dataWeekdayOf(d) + '</small></td>' +
+        '<td>' + dataCell(s.activeEnergy, ' kcal') + '</td>' +
+        '<td class="data-train-td">' + trainHtml + '</td>' +
         '<td>' + (r.weight == null ? dataMiss() : '<span class="data-num">' + fmt(r.weight) + '</span>' + dataDelta(weightDelta)) + '</td>' +
         '<td>' + (r.bodyFat == null ? dataMiss() : '<span class="data-num">' + fmt(r.bodyFat, 1) + '%</span>') + '</td>' +
-        '<td>' + dataCell(s.activeEnergy, ' kcal') + '</td>' +
         '<td>' + dataCell(s.sleepHours, 'h', 7) + '</td>' +
-        '<td>' + dataCell(s.dietaryKcal, '', null, 2050) + '</td>' +
-        '<td>' + dataCell(s.dietaryProtein, 'g', 120) + '</td>' +
-        '<td>' + dataCell(s.dietaryCarbs, 'g', null, 220) + '</td>' +
-        '<td>' + dataCell(s.dietaryFat, 'g', null, 65) + '</td>' +
-        '<td>' + (gap == null ? dataMiss() : '<span class="data-num' + (gap < 500 ? ' data-warn' : '') + '">' + gap + '</span>') + '</td>' +
-        '<td class="data-train-td">' + trainHtml + '</td>' +
+        '<td>' + dataCell(s.dietaryKcal) + '</td>' +
+        '<td>' + dataCell(s.dietaryProtein, 'g') + '</td>' +
+        '<td>' + dataCell(s.dietaryCarbs, 'g') + '</td>' +
+        '<td>' + dataCell(s.dietaryFat, 'g') + '</td>' +
         '<td class="data-note">' + escHtml(note) + '</td>' +
         '</tr>';
     });
@@ -1209,16 +1195,15 @@ function renderDenseTable(rowsRaw, daily, trainLog, from, to) {
     const r = rowOf(d) || {};
     const s = day(d);
     const t = trainByDate[d];
-    const gap = (s.basalEnergy != null && s.activeEnergy != null && s.dietaryKcal != null)
-      ? Math.round(s.basalEnergy + s.activeEnergy - s.dietaryKcal) : null;
     return '<tr>' +
       '<td>' + d + '</td>' +
       '<td style="white-space:normal;min-width:180px">' + (t ? trainDetail(t) : '') + '</td>' +
+      '<td class="num">' + fmt(s.activeEnergy) + '</td>' +
       '<td class="num">' + fmt(r.weight) + '</td><td class="num">' + fmt(r.fatMass) + '</td><td class="num">' + fmt(r.muscleMass) + '</td>' +
       '<td class="num">' + (r.fatMass ? fmt(r.bodyFat, 1) : '') + '</td><td class="num">' + (r.muscleMass ? fmt(r.muscle, 1) : '') + '</td>' +
-      '<td class="num">' + fmt(s.activeEnergy) + '</td><td class="num">' + fmt(s.dietaryKcal) + '</td>' +
+      '<td class="num">' + fmt(s.sleepHours) + '</td>' +
+      '<td class="num">' + fmt(s.dietaryKcal) + '</td>' +
       '<td class="num">' + fmt(s.dietaryProtein) + '</td><td class="num">' + fmt(s.dietaryCarbs) + '</td><td class="num">' + fmt(s.dietaryFat) + '</td>' +
-      '<td class="num">' + fmt(gap) + '</td><td class="num">' + fmt(s.sleepHours) + '</td>' +
       '<td>' + escHtml(r.note || '') + '</td>' +
       '</tr>';
   }).join('');
@@ -1537,8 +1522,8 @@ function metricHint(key, goals) {
 }
 
 function buildChartRows(goals) {
-  // 汇总页图表顺序(2026-11-18 定版):身体成分 → 热量缺口(能量平衡结果,配 500 参考线) → 饮食细节 → 活动消耗/热量原始两项移列尾
-  const order = ['weight', 'bodyFat', 'fatMass', 'muscleMass', 'calorieGap', 'dietaryProtein', 'dietaryCarbs', 'dietaryFat', 'sleepHours', 'activeEnergy', 'dietaryKcal'];
+  // 汇总页图表顺序(2026-12 起):身体成分 → 活动 → 睡眠;饮食数据保留在数据页作参考
+  const order = ['weight', 'bodyFat', 'fatMass', 'muscleMass', 'activeEnergy', 'sleepHours'];
   const emoji = { weight: '⚖️', bodyFat: '🫀', fatMass: '📉', muscleMass: '💪', calorieGap: '🔥', dietaryProtein: '🥩', dietaryCarbs: '🍚', dietaryFat: '🧈', sleepHours: '😴', activeEnergy: '🏃', dietaryKcal: '🍽️' };
   const el = document.getElementById('chartRows');
   el.innerHTML = order.map(key => {
@@ -1580,66 +1565,11 @@ function renderSettings(goals) {
     <p style="font-size:12px;color:var(--muted);margin-top:10px">横轴范围:${CFG.xAxisStart} ~ ${CFG.xAxisEnd}(所有图统一)</p>`;
 }
 
-/* ---------- 供能比图:三条线(蛋白/碳水/脂肪的每日供能占比) + 合理区间阴影带 ---------- */
-function renderMacroChart(daily) {
-  const mr = CFG.macroRatio;
-  if (!mr) return;
-  document.getElementById('macroRow').style.display = '';
-  // 只取记录完整的天(四项齐全且热量>0);没有记录的天不画柱;选月视图时再按范围过滤
-  const days = Object.entries(daily).sort(([a], [b]) => a < b ? -1 : 1)
-    .filter(([d]) => VIEW.start == null || (d >= VIEW.start && d <= VIEW.end))
-    .filter(([, v]) => [v.dietaryKcal, v.dietaryProtein, v.dietaryCarbs, v.dietaryFat].every(x => x != null) && v.dietaryKcal > 0)
-    .map(([d, v]) => {
-      const cp = v.dietaryProtein * 4, cc = v.dietaryCarbs * 4, cf = v.dietaryFat * 9;
-      const s = cp + cc + cf;
-      return { x: d, p: cp / s * 100, c: cc / s * 100, f: cf / s * 100 };
-    });
-  const canvas = document.getElementById('chart-macro');
-  if (!canvas || !days.length) return;
-  // 堆叠柱:脂肪在最下(底座,最该盯的),碳水中间,蛋白最上;每柱总高=100%
-  const bar = (key, label, color, stack) => ({
-    type: 'bar',
-    label,
-    data: days.map(d => ({ x: d.x, y: d[key] })),
-    backgroundColor: color + 'cc',
-    barPercentage: 0.8, categoryPercentage: 0.9,
-    stack,
-  });
-  // 脂肪 30% 上限参考线:横贯全图
-  const fatMax = {
-    type: 'line',
-    label: '脂肪上限',
-    data: [{ x: axMin(), y: mr.fatPct.max }, { x: axMax(), y: mr.fatPct.max }],
-    borderColor: RED + '99', borderDash: [6, 6], borderWidth: 1.5,
-    pointRadius: 0, tension: 0, fill: false,
-  };
-  if (charts['macro']) charts['macro'].destroy();
-  charts['macro'] = new Chart(canvas, {
-    data: { datasets: [bar('f', '脂肪', '#e08c2f', 's'), bar('c', '碳水', '#4caf50', 's'), bar('p', '蛋白质', '#4f7cff', 's'), fatMax] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'nearest', intersect: false },
-      parsing: { xAxisKey: 'x', yAxisKey: 'y' },
-      scales: {
-        x: { type: 'time', min: axMin(), max: axMax(), offset: false, time: { unit: 'week', displayFormats: { week: 'M/d' } } },
-        y: { min: 0, max: 100, stacked: true, afterFit: (sc) => { sc.width = 46; } },
-      },
-      plugins: {
-        legend: { display: true, position: 'top', labels: { boxWidth: 12, font: { size: 11 }, filter: (l) => l.text !== '脂肪上限' } },
-        tooltip: {
-          filter: (item) => item.datasetIndex !== 3,
-          callbacks: { label: (item) => `${item.dataset.label}: ${Math.round(item.parsed.y)}%` },
-        },
-      },
-    },
-  });
-}
-
 /* ---------- Review 页:每周复盘工作台(自然周 + 数据质量 + 承诺追踪) ---------- */
 const REVIEW_METHOD = [
-  ['⓪ 数据质量门槛', '先看记录完整度:饮食/体重记录缺天 ≥1/3,本期判定降级为「数据不足」,达标率仅供参考,且「恢复记录零缺天」自动成为最高优先级——数据不可信时,先修数据再谈行为。'],
+  ['⓪ 数据质量门槛', '先看身体/活动/睡眠/训练的记录完整度:核心数据缺天 ≥1/3,本期判定降级为「数据不足」,评价仅供参考。饮食数据保留作参考,不纳入质量门槛——当前先保证运动、身体、睡眠记录可信。'],
   ['① 结果 vs 目标', '体重/脂肪量:自然周实际变化 vs 目标曲线同期应到达值。三档判定:落后 <0.5kg = 正常波动;0.5~1kg = 观察带(不动作,下期复核);>1kg = 必须找到行为原因。'],
-  ['② 行为达标率', '六项每日标准(热量/蛋白/碳水/脂肪/活动/睡眠)的自然周达标率,与上期对比看方向(改善/恶化比绝对值重要)。<70% 的项按「达标率低 + 健康影响大」排序,取第一为唯一重点——不并列多个重点。'],
+  ['② 行为达标率', '活动与睡眠的自然周达标率,与上期对比看方向(改善/恶化比绝对值重要)。<70% 的项按「达标率低 + 健康影响大」排序,取第一为唯一重点;饮食仅作参考,不参与达标评价。'],
   ['③ 趋势拐点', '周粒度看速率:连续两周同向变化(连续降/连续停)才是趋势,单周波动不算。出现「连续两周不降」才触发目标校准讨论。'],
   ['④ 目标校准', '只有两种情况动目标:速率持续高于曲线(提前达成)或连续两期落后 >1kg(曲线失真)。观察带内不动——频繁改目标 = 没有目标。'],
   ['⑤ 下期重点(≤2条)', '输出一到两条,格式「接下来一周重点做 X」+ 可检验的标准(如:23:30 前放下手机)。下期 Review 第一件事就是逐条检查做没做到;连续两期未兑现的重点自动升级为下一期唯一重点。'],
@@ -1712,7 +1642,8 @@ function bodyIndex(rows) {
 function bodySegment(rows, from, to) {
   const dates = (rows || []).map(r => r.date).filter(Boolean).sort();
   let endDate = null, startDate = null;
-  for (let i = dates.length - 1; i >= 0; i--) { if (dates[i] <= to) { endDate = dates[i]; break; } }
+  // 终点必须是本周期内的真实记录;周期内缺身体数据时不得拿周期前记录凑成 0 变化
+  for (let i = dates.length - 1; i >= 0; i--) { if (dates[i] >= from && dates[i] <= to) { endDate = dates[i]; break; } }
   for (let i = dates.length - 1; i >= 0; i--) { if (dates[i] < from) { startDate = dates[i]; break; } }
   const by = bodyIndex(rows);
   const start = startDate ? by[startDate] : null;
@@ -1838,7 +1769,6 @@ function renderQualityGate(days, bodyByDate, daily, log) {
   const today = fmtLocal(new Date());
   const cats = [
     { key: 'body', label: '身体', ok: d => !!bodyByDate[d] },
-    { key: 'diet', label: '饮食', ok: d => !!(daily[d] && daily[d].dietaryKcal != null) },
     { key: 'activity', label: '活动', ok: d => !!(daily[d] && (daily[d].activeEnergy != null || daily[d].steps != null)) },
     { key: 'sleep', label: '睡眠', ok: d => !!(daily[d] && daily[d].sleepHours != null) },
     { key: 'training', label: '训练', ok: d => !!logByDate[d] },
@@ -1856,8 +1786,8 @@ function renderQualityGate(days, bodyByDate, daily, log) {
     html += '<div class="quality-col"><div class="quality-head"><b>' + c.label + '</b><span>' + n + '/' + days.length + '</span></div><div class="quality-days">' + dots + '</div></div>';
   });
   html += '</div>';
-  if (counts.body < 5 || counts.diet < 5) {
-    html += '<div class="quality-banner">数据质量闸门:身体 ' + counts.body + '/7、饮食 ' + counts.diet + '/7,未达 5/7 —— 本期达标率仅供参考,先补记录再谈行为。</div>';
+  if (counts.body < 5 || counts.sleep < 5) {
+    html += '<div class="quality-banner">数据质量闸门:身体 ' + counts.body + '/7、睡眠 ' + counts.sleep + '/7,未达 5/7 —— 本期评价仅供参考,先补核心记录。饮食数据仅作参考,不参与门槛。</div>';
   }
   document.getElementById('reviewQuality').innerHTML = html;
   return counts;
@@ -1944,9 +1874,9 @@ function renderScorecard(result) {
 /* ---------- ② 行为六维 ---------- */
 function renderBehavior(days, daily, prevFrom, prevTo) {
   const stds = CFG.standards || {};
-  const keys = ['dietaryKcal', 'dietaryProtein', 'dietaryCarbs', 'dietaryFat', 'activeEnergy', 'sleepHours'];
-  const units = { dietaryKcal: 'kcal', dietaryProtein: 'g', dietaryCarbs: 'g', dietaryFat: 'g', activeEnergy: 'kcal', sleepHours: 'h' };
-  const labels = { dietaryKcal: '热量', dietaryProtein: '蛋白质', dietaryCarbs: '碳水', dietaryFat: '脂肪', activeEnergy: '活动消耗', sleepHours: '睡眠' };
+  const keys = ['activeEnergy', 'sleepHours'];
+  const units = { activeEnergy: 'kcal', sleepHours: 'h' };
+  const labels = { activeEnergy: '活动消耗', sleepHours: '睡眠' };
   const from = days[0], to = days[days.length - 1];
   let html = '';
   keys.forEach(key => {
@@ -2053,7 +1983,7 @@ function renderDraft(from, to, result, days, quality, log) {
   const seg = result.seg;
   const lines = [];
   lines.push('【Review 数据摘要】' + from + ' ~ ' + to + '(自然周)');
-  lines.push('数据质量:身体 ' + quality.body + '/7 · 饮食 ' + quality.diet + '/7 · 活动 ' + quality.activity + '/7 · 睡眠 ' + quality.sleep + '/7 · 训练 ' + quality.training + '/7');
+  lines.push('数据质量:身体 ' + quality.body + '/7 · 活动 ' + quality.activity + '/7 · 睡眠 ' + quality.sleep + '/7 · 训练 ' + quality.training + '/7(饮食仅作参考,不纳入质量门槛)');
   if (seg.start && seg.end) {
     lines.push('结果:体重 ' + seg.start.weight + '→' + seg.end.weight + '(' + (seg.weight > 0 ? '+' : '') + fmt(seg.weight) + 'kg);脂肪 ' + (seg.fatMass > 0 ? '+' : '') + fmt(seg.fatMass) + 'kg;肌肉 ' + (seg.muscleMass > 0 ? '+' : '') + fmt(seg.muscleMass) + 'kg;体脂 ' + fmt(seg.bodyFat) + '%');
     lines.push('终点 vs 目标曲线:体重 ' + (result.goals.weight ? (result.goals.weight.gap > 0 ? '+' : '') + fmt(result.goals.weight.gap) + 'kg' : '—') + ';速率 ' + (result.speed != null ? fmt(result.speed) + 'kg/周' : '—'));
@@ -2062,9 +1992,9 @@ function renderDraft(from, to, result, days, quality, log) {
     lines.push('结果:身体数据不足');
   }
   const stds = CFG.standards || {};
-  const keys = ['dietaryKcal', 'dietaryProtein', 'dietaryCarbs', 'dietaryFat', 'activeEnergy', 'sleepHours'];
-  const units = { dietaryKcal: 'kcal', dietaryProtein: 'g', dietaryCarbs: 'g', dietaryFat: 'g', activeEnergy: 'kcal', sleepHours: 'h' };
-  const labels = { dietaryKcal: '热量', dietaryProtein: '蛋白质', dietaryCarbs: '碳水', dietaryFat: '脂肪', activeEnergy: '活动', sleepHours: '睡眠' };
+  const keys = ['activeEnergy', 'sleepHours'];
+  const units = { activeEnergy: 'kcal', sleepHours: 'h' };
+  const labels = { activeEnergy: '活动', sleepHours: '睡眠' };
   keys.forEach(key => {
     const cur = behaviorStat(REVIEW_CTX.daily, from, to, key, stds);
     if (cur) lines.push('行为 ' + labels[key] + ':均值 ' + fmt(cur.avg) + units[key] + ',达标 ' + Math.round(cur.rate * 100) + '%(' + cur.n + '/7 天)');
@@ -2208,8 +2138,6 @@ function renderReview(rows, daily, goals, trainLog, training) {
     // 行为维度序列(直取日汇总字段)与热量缺口序列(派生:基础代谢+活动消耗−摄入热量,三项齐全才画点)
     const sortedDays = () => Object.entries(daily).sort(([a], [b]) => a < b ? -1 : 1);
     const barSeriesOf = (key) => sortedDays().map(([date, v]) => ({ x: date, y: v[key] != null ? v[key] : null }));
-    const gapSeriesOf = () => sortedDays().map(([date, v]) => ({ x: date, y: (v.basalEnergy != null && v.activeEnergy != null && v.dietaryKcal != null)
-      ? Math.round(v.basalEnergy + v.activeEnergy - v.dietaryKcal) : null }));
 
     const todayStr0 = new Date();
     const tStr = todayStr0.getFullYear() + '-' + String(todayStr0.getMonth() + 1).padStart(2, '0') + '-' + String(todayStr0.getDate()).padStart(2, '0');
@@ -2220,13 +2148,11 @@ function renderReview(rows, daily, goals, trainLog, training) {
     const rerenderCharts = () => {
       if (!hasChart) return;
       ['weight', 'bodyFat', 'fatMass', 'muscleMass'].forEach(m => renderMetricChart(m, rows, goals));
-      for (const key of ['activeEnergy', 'dietaryKcal', 'dietaryProtein', 'dietaryCarbs', 'dietaryFat', 'sleepHours']) {
+      for (const key of ['activeEnergy', 'sleepHours']) {
         const m = METRICS[key];
         if (!m || !m.chart) continue;
         renderPlainBarChart(m, barSeriesOf(key));
       }
-      if (METRICS.calorieGap && hasChart) renderPlainBarChart(METRICS.calorieGap, gapSeriesOf());
-      renderMacroChart(daily);
       renderTrainingChart(trainLog);   // 训练散点图同样随月份视图过滤
     };
     const viewSel = document.getElementById('viewRange');
@@ -2236,14 +2162,12 @@ function renderReview(rows, daily, goals, trainLog, training) {
       step('trend', () => ['weight', 'bodyFat', 'fatMass', 'muscleMass'].forEach(m => renderMetricChart(m, rows, goals)));
 
       // 活动维度: daily_summary.json -> 柱状图,横轴与体重图对齐
-      for (const key of ['activeEnergy', 'dietaryKcal', 'dietaryProtein', 'dietaryCarbs', 'dietaryFat', 'sleepHours']) {
+      for (const key of ['activeEnergy', 'sleepHours']) {
         const m = METRICS[key];
         if (!m || !m.chart) continue;
         const s = barSeriesOf(key);
         step('bar-' + key, () => renderPlainBarChart(m, s));   // 统一走标准线渲染(无 standard 时纯柱)
       }
-      step('bar-calorieGap', () => renderPlainBarChart(METRICS.calorieGap, gapSeriesOf()));   // 热量缺口(派生序列)
-      step('macro', () => renderMacroChart(daily));
     } else {
       document.getElementById('updated').textContent = '图表库未加载(网络受限),表格数据不受影响';
     }
