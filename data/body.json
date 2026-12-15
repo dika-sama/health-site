@@ -236,5 +236,64 @@
     "fatMass": 22.6,
     "muscleMass": 59.1,
     "note": ""
+  },
+  {
+    "date": "2026-12-01",
+    "weight": 85.5,
+    "fatMass": 22.9,
+    "muscleMass": 59.2,
+    "note": ""
+  },
+  {
+    "date": "2026-12-02",
+    "weight": 85.25,
+    "fatMass": 22.6,
+    "muscleMass": 59.2,
+    "note": ""
+  },
+  {
+    "date": "2026-12-03",
+    "weight": 85.4,
+    "fatMass": 22.8,
+    "muscleMass": 59.3,
+    "note": ""
+  },
+  {
+    "date": "2026-12-06",
+    "weight": 85.5,
+    "fatMass": 22.9,
+    "muscleMass": 59.3,
+    "note": ""
+  },
+  {
+    "date": "2026-12-07",
+    "weight": 85.8,
+    "fatMass": 23.1,
+    "muscleMass": 59.5,
+    "note": ""
+  },
+  {
+    "date": "2026-12-08",
+    "weight": 85.25,
+    "fatMass": 22.8,
+    "muscleMass": 59.2,
+    "note": ""
+  },
+  {
+    "date": "2026-12-10",
+    "weight": 85.25,
+    "note": "截图仅记录体重;肌肉量/脂肪量/体脂率缺失"
+  },
+  {
+    "date": "2026-12-12",
+    "weight": 85.25,
+    "note": "截图仅记录体重;肌肉量/脂肪量/体脂率缺失"
+  },
+  {
+    "date": "2026-12-14",
+    "weight": 85.35,
+    "fatMass": 22.8,
+    "muscleMass": 59.1,
+    "note": ""
   }
 ]
