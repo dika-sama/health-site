@@ -1,0 +1,1314 @@
+{
+  "groups": [
+    {
+      "id": "chest",
+      "name": "胸",
+      "icon": "🫀"
+    },
+    {
+      "id": "back",
+      "name": "背",
+      "icon": "🔙"
+    },
+    {
+      "id": "legs",
+      "name": "腿(股四)",
+      "icon": "🦵"
+    },
+    {
+      "id": "glutes-hams",
+      "name": "臀/后侧链",
+      "icon": "🍑"
+    },
+    {
+      "id": "shoulders",
+      "name": "肩",
+      "icon": "🎯"
+    },
+    {
+      "id": "rear-delts",
+      "name": "后束/上背",
+      "icon": "🪶"
+    },
+    {
+      "id": "triceps",
+      "name": "三头",
+      "icon": "💪"
+    },
+    {
+      "id": "biceps",
+      "name": "二头",
+      "icon": "💪"
+    },
+    {
+      "id": "calves",
+      "name": "小腿",
+      "icon": "🦶"
+    },
+    {
+      "id": "core",
+      "name": "核心",
+      "icon": "🧘"
+    },
+    {
+      "id": "lower-back",
+      "name": "下背",
+      "icon": "🪵"
+    },
+    {
+      "id": "warmup",
+      "name": "热身",
+      "icon": "🔥"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "chest-pushup",
+      "name": "俯卧撑",
+      "aliases": [
+        "俯卧撑",
+        "标准俯卧撑"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "自重",
+      "gif": "assets/exercises/pushup.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "8-15",
+      "rir": "2-3",
+      "muscle": "胸大肌主导,三头/前束辅助",
+      "cue": "下放时胸肌被拉开,推起时胸肌收缩把身体推离地面——不是手臂在硬撑。",
+      "key": "肩胛微收、身体一条直线;手肘与身体约 45°,下放到胸接近地面。",
+      "mistake": "塌腰、屁股抬高、手肘外撇、只做半程。",
+      "when": "在家/无器械首选",
+      "alternatives": [
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-db-fly",
+        "chest-cable-fly"
+      ]
+    },
+    {
+      "id": "chest-wide-pushup",
+      "name": "宽距俯卧撑",
+      "aliases": [
+        "宽距俯卧撑"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "自重",
+      "gif": "assets/exercises/wide-pushup.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "胸外侧 + 前锯肌",
+      "cue": "比标准俯卧撑更偏胸外侧,下放时胸外侧拉伸更明显。",
+      "key": "手比肩宽一掌,其余要点同标准俯卧撑。",
+      "mistake": "为了宽而牺牲身体直线。",
+      "when": "想多刺激胸外侧时换这个",
+      "alternatives": [
+        "chest-pushup",
+        "chest-db-press",
+        "chest-db-fly",
+        "chest-cable-fly"
+      ]
+    },
+    {
+      "id": "chest-db-press",
+      "name": "哑铃卧推",
+      "aliases": [
+        "哑铃卧推",
+        "哑铃卧推(收尾试探)"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-bench-press.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "胸大肌整体",
+      "cue": "推起时胸肌把哑铃向上推拢,顶点有挤压感。",
+      "key": "肩胛收紧贴凳、腰自然弓(可塞一拳)、手腕中立;下放到大臂平行地面。",
+      "mistake": "手腕后仰、耸肩、用胸口弹起借力。",
+      "when": "有哑铃+躺面时",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-fly",
+        "chest-cable-fly"
+      ]
+    },
+    {
+      "id": "chest-db-fly",
+      "name": "哑铃飞鸟",
+      "aliases": [
+        "哑铃飞鸟"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-fly.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "胸大肌拉伸/中缝",
+      "cue": "像抱水桶一样张开,合拢时胸肌挤压。",
+      "key": "手肘微屈且角度固定,不锁死;全程 2-3 秒控制。",
+      "mistake": "把飞鸟做成卧推(手臂伸太直)、重量过大甩动。",
+      "when": "卧推后补一组拉伸",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-cable-fly"
+      ]
+    },
+    {
+      "id": "chest-cable-fly",
+      "name": "单臂绳索夹胸",
+      "aliases": [
+        "单臂绳索夹胸",
+        "绳索夹胸"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-fly.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "胸大肌(持续张力)",
+      "cue": "一只手从侧前方划弧拉向胸前,胸肌收缩;GIF 为真人单臂版。",
+      "key": "微屈肘、身体略前倾、核心收紧;不要耸肩、不要转髋借力。",
+      "mistake": "重量过大身体晃、手肘锁死。",
+      "when": "龙门架单手把手/绳索都能做",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-db-fly"
+      ]
+    },
+    {
+      "id": "chest-smith-press",
+      "name": "史密斯机卧推",
+      "aliases": [
+        "史密斯机卧推"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "史密斯机",
+      "gif": "assets/exercises/db-bench-press.gif",
+      "gifNote": "GIF 为哑铃卧推示范,推举轨迹相近",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "胸大肌 + 前束",
+      "cue": "下放到中胸,推起时胸发力,肩胛骨后收贴凳。",
+      "key": "挂钩旋转方向要熟;脚踩稳,臀部不离开凳。",
+      "mistake": "下放过深弹震、手肘完全外展成一条线。",
+      "when": "史密斯机(有保护挂钩,单人可冲重量)",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-db-fly"
+      ]
+    },
+    {
+      "id": "shoulders-pike",
+      "name": "派克俯卧撑",
+      "aliases": [
+        "派克俯卧撑"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "自重",
+      "gif": "assets/exercises/pike-pushup.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "6-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束 + 上胸",
+      "cue": "屈肘下放时前束/上胸发力,推起时肩膀前侧酸胀。",
+      "key": "髋部抬高成倒 V、头顶朝下;手肘朝后,不要外撇。",
+      "mistake": "塌腰、只动脖子、幅度太小。",
+      "when": "GIF 为瑜伽球版,轨迹相同;在家无器械时",
+      "alternatives": [
+        "shoulders-db-press",
+        "shoulders-cable-press",
+        "shoulders-smith-press",
+        "shoulders-barbell-press"
+      ]
+    },
+    {
+      "id": "shoulders-db-press",
+      "name": "哑铃肩上推举",
+      "aliases": [
+        "哑铃肩上推举",
+        "哑铃肩推"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-shoulder-press.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束 + 中束",
+      "cue": "把哑铃推离肩膀时,肩膀前上方发力。",
+      "key": "核心收紧、肋骨下沉、不耸肩、手腕中立。",
+      "mistake": "过度反弓腰、耸肩、推起后锁死肘。",
+      "when": "有哑铃时",
+      "alternatives": [
+        "shoulders-pike",
+        "shoulders-cable-press",
+        "shoulders-smith-press",
+        "shoulders-barbell-press"
+      ]
+    },
+    {
+      "id": "shoulders-cable-press",
+      "name": "绳索肩推",
+      "aliases": [
+        "绳索肩推"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-shoulder-press.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束 + 中束",
+      "cue": "从肩高把绳索/手柄推向上方,三角肌前中束主导。",
+      "key": "站距稳定、核心收紧,不要用腿蹬借力。",
+      "mistake": "身体后仰、重量过大甩动。",
+      "when": "龙门架可调节高度",
+      "alternatives": [
+        "shoulders-pike",
+        "shoulders-db-press",
+        "shoulders-smith-press",
+        "shoulders-barbell-press"
+      ]
+    },
+    {
+      "id": "shoulders-smith-press",
+      "name": "史密斯机站立肩推",
+      "aliases": [
+        "史密斯机站立肩推",
+        "史密斯机肩上推举(站立)",
+        "史密斯机肩上推举"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "史密斯机",
+      "gif": "assets/exercises/db-shoulder-press.gif",
+      "gifNote": "GIF 为哑铃肩推示范,推举轨迹相近",
+      "sets": 3,
+      "reps": "8-10",
+      "rir": "2-3",
+      "muscle": "三角肌前束 + 中束",
+      "cue": "杆落在锁骨前方,推起时肩前上方发力,头后避杆。",
+      "key": "站位在杆正下方稍前;下放到下巴/锁骨高度,小臂垂直。",
+      "mistake": "站到杆后侧导致腰部代偿、耸肩借力。",
+      "when": "史密斯机:力竭可旋转挂钩,单人安全(当前主力肩推动作)",
+      "alternatives": [
+        "shoulders-pike",
+        "shoulders-db-press",
+        "shoulders-cable-press",
+        "shoulders-barbell-press"
+      ]
+    },
+    {
+      "id": "triceps-dip",
+      "name": "凳上臂屈伸",
+      "aliases": [
+        "凳上臂屈伸"
+      ],
+      "groupId": "triceps",
+      "groupName": "三头",
+      "equipment": "自重",
+      "gif": "assets/exercises/bench-dip.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-15",
+      "rir": "2-3",
+      "muscle": "肱三头肌",
+      "cue": "下放时三头被拉长,撑起时三头收缩。",
+      "key": "肩膀下沉、肘朝后;下放到大臂接近平行地面。",
+      "mistake": "肩内旋疼痛、耸肩、下得太深。",
+      "when": "在家用椅子/床沿",
+      "alternatives": [
+        "triceps-db-ext",
+        "triceps-cable-pushdown",
+        "triceps-smith-ext"
+      ]
+    },
+    {
+      "id": "triceps-db-ext",
+      "name": "哑铃颈后臂屈伸",
+      "aliases": [
+        "哑铃颈后臂屈伸"
+      ],
+      "groupId": "triceps",
+      "groupName": "三头",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-triceps-extension.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "肱三头肌(长头)",
+      "cue": "大臂垂直地面,前臂向后放下时三头拉伸,推回时收缩。",
+      "key": "肘夹紧朝前、不晃动;只动前臂。",
+      "mistake": "大臂前后晃、用重量甩。",
+      "when": "有哑铃时",
+      "alternatives": [
+        "triceps-dip",
+        "triceps-cable-pushdown",
+        "triceps-smith-ext"
+      ]
+    },
+    {
+      "id": "triceps-cable-pushdown",
+      "name": "绳索下压",
+      "aliases": [
+        "绳索下压",
+        "龙门架绳索下压"
+      ],
+      "groupId": "triceps",
+      "groupName": "三头",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-triceps-pushdown.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "肱三头肌",
+      "cue": "下压时三头收缩,回放时控制拉伸。",
+      "key": "肘贴身、身体略前倾、不要耸肩;压到手臂伸直不锁死。",
+      "mistake": "用身体重量下压、肘外撇。",
+      "when": "龙门架高位下拉",
+      "alternatives": [
+        "triceps-dip",
+        "triceps-db-ext",
+        "triceps-smith-ext"
+      ]
+    },
+    {
+      "id": "triceps-smith-ext",
+      "name": "史密斯机窄距卧推",
+      "aliases": [
+        "史密斯机窄距卧推"
+      ],
+      "groupId": "triceps",
+      "groupName": "三头",
+      "equipment": "史密斯机",
+      "gif": "",
+      "gifNote": "暂无动图,按文字要点执行",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "三头",
+      "cue": "窄握,肘贴身,下放到下胸,三头发力推起。",
+      "key": "小臂尽量垂直;重量比常规卧推轻 20-30%。",
+      "mistake": "肘外撇变成胸动作、手腕后折。",
+      "when": "史密斯机:三头孤立冲负荷的安全选择",
+      "alternatives": [
+        "triceps-dip",
+        "triceps-db-ext",
+        "triceps-cable-pushdown"
+      ]
+    },
+    {
+      "id": "legs-bodyweight-squat",
+      "name": "徒手深蹲",
+      "aliases": [
+        "徒手深蹲",
+        "深蹲",
+        "自重深蹲"
+      ],
+      "groupId": "legs",
+      "groupName": "腿(股四)",
+      "equipment": "自重",
+      "gif": "assets/exercises/bodyweight-squat.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-20",
+      "rir": "2-3",
+      "muscle": "股四头肌 + 臀",
+      "cue": "站起时脚跟蹬地、臀腿发力;下蹲时大腿前侧和臀部拉伸。",
+      "key": "脚尖略外、膝盖对准脚尖、蹲到大腿平行;胸口打开。",
+      "mistake": "膝盖内扣、脚跟离地、弯腰。",
+      "when": "GIF 为徒手深蹲示范;在家/热身首选。",
+      "alternatives": [
+        "legs-db-goblet",
+        "legs-db-lunge",
+        "legs-db-squat"
+      ]
+    },
+    {
+      "id": "legs-db-goblet",
+      "name": "哑铃高脚杯深蹲",
+      "aliases": [
+        "哑铃高脚杯深蹲",
+        "高脚杯深蹲"
+      ],
+      "groupId": "legs",
+      "groupName": "腿(股四)",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-goblet-squat.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-15",
+      "rir": "2-3",
+      "muscle": "股四头肌 + 臀",
+      "cue": "哑铃贴胸,用臀腿站起,大腿前侧主导。",
+      "key": "肘在身体内侧、脊柱中立;蹲到大腿平行或更低。",
+      "mistake": "前倾过多、膝盖内扣。",
+      "when": "哑铃腿训王牌",
+      "alternatives": [
+        "legs-bodyweight-squat",
+        "legs-db-lunge",
+        "legs-db-squat"
+      ]
+    },
+    {
+      "id": "legs-db-lunge",
+      "name": "哑铃箭步蹲",
+      "aliases": [
+        "哑铃箭步蹲",
+        "箭步蹲(左右)",
+        "箭步蹲(左右交替)",
+        "哑铃箭步蹲(左右交替)",
+        "箭步蹲"
+      ],
+      "groupId": "legs",
+      "groupName": "腿(股四)",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-lunge.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "每侧 10",
+      "rir": "2-3",
+      "muscle": "股四头肌 + 臀",
+      "cue": "前脚脚跟蹬地站起,臀腿发力。",
+      "key": "前膝不超过脚尖、躯干直立;后膝轻触地面。",
+      "mistake": "身体前倾、步幅太小。",
+      "when": "补单侧平衡",
+      "alternatives": [
+        "legs-bodyweight-squat",
+        "legs-db-goblet",
+        "legs-db-squat"
+      ]
+    },
+    {
+      "id": "glutes-bridge",
+      "name": "单腿臀桥",
+      "aliases": [
+        "单腿臀桥",
+        "单腿臀桥(左右)"
+      ],
+      "groupId": "glutes-hams",
+      "groupName": "臀/后侧链",
+      "equipment": "自重",
+      "gif": "assets/exercises/glute-bridge.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "每侧 10-15",
+      "rir": "2-3",
+      "muscle": "臀大肌",
+      "cue": "顶起时臀大肌夹紧,不是腰。",
+      "key": "肩胛靠凳、核心收紧、髋充分伸展;顶点停 1 秒。",
+      "mistake": "过度挺腰、肋骨外翻。",
+      "when": "在家就能做",
+      "alternatives": [
+        "glutes-db-rdl",
+        "glutes-cable-legcurl",
+        "glutes-cable-pullthrough"
+      ]
+    },
+    {
+      "id": "glutes-db-rdl",
+      "name": "哑铃罗马尼亚硬拉",
+      "aliases": [
+        "哑铃罗马尼亚硬拉",
+        "罗马尼亚硬拉"
+      ],
+      "groupId": "glutes-hams",
+      "groupName": "臀/后侧链",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-rdl.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "腘绳肌 + 臀大肌",
+      "cue": "臀往后推,大腿后侧被拉伸;站起时臀腿发力。",
+      "key": "膝微屈、背挺直、哑铃贴腿;髋主导,不是弯腰。",
+      "mistake": "圆背、蹲得太低变成深蹲。",
+      "when": "有哑铃时",
+      "alternatives": [
+        "glutes-bridge",
+        "glutes-cable-legcurl",
+        "glutes-cable-pullthrough"
+      ]
+    },
+    {
+      "id": "glutes-cable-legcurl",
+      "name": "直腿弯举",
+      "aliases": [
+        "直腿弯举"
+      ],
+      "groupId": "glutes-hams",
+      "groupName": "臀/后侧链",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-leg-curl.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "腘绳肌",
+      "cue": "用大腿后侧把小腿拉向臀部。",
+      "key": "髋贴凳、只动膝关节;顶端收缩停 1 秒。",
+      "mistake": "用惯性甩、髋抬起。",
+      "when": "你的龙门架标注动作",
+      "alternatives": [
+        "glutes-bridge",
+        "glutes-db-rdl",
+        "glutes-cable-pullthrough"
+      ]
+    },
+    {
+      "id": "glutes-cable-pullthrough",
+      "name": "高位扭腰(绳索胯下拉)",
+      "aliases": [
+        "高位扭腰(绳索胯下拉)",
+        "绳索胯下拉"
+      ],
+      "groupId": "glutes-hams",
+      "groupName": "臀/后侧链",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-pullthrough.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "臀大肌 + 核心",
+      "cue": "屈髋向后坐,再用臀部向前顶髋站直。",
+      "key": "脊柱中立、核心锁住;髋关节铰链。",
+      "mistake": "弯腰、手臂拉绳借力。",
+      "when": "你的龙门架「高位扭腰」",
+      "alternatives": [
+        "glutes-bridge",
+        "glutes-db-rdl",
+        "glutes-cable-legcurl"
+      ]
+    },
+    {
+      "id": "back-extension",
+      "name": "超人式/反向挺身",
+      "aliases": [
+        "超人式/反向挺身",
+        "超人反向挺身",
+        "俯卧超人",
+        "超人式"
+      ],
+      "groupId": "lower-back",
+      "groupName": "下背",
+      "equipment": "自重",
+      "gif": "assets/exercises/back-extension.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "竖脊肌 + 臀大肌 + 核心",
+      "cue": "发力感:俯卧时下背和臀部一起收紧,把四肢/腿抬离地面,不是用腰猛甩。",
+      "key": "核心点:抬起时吐气、保持 1-2 秒;下放慢,不要猛摔;脖子放松看地面。",
+      "mistake": "常见错:抬得过高导致腰椎过伸、憋气、用惯性甩。",
+      "when": "GIF 为反向挺身(趴凳抬腿);超人式同时抬四肢,下背发力相同。在家用瑜伽垫。",
+      "alternatives": []
+    },
+    {
+      "id": "calves-bodyweight",
+      "name": "徒手提踵",
+      "aliases": [
+        "徒手提踵",
+        "提踵(左右)",
+        "提踵"
+      ],
+      "groupId": "calves",
+      "groupName": "小腿",
+      "equipment": "自重",
+      "gif": "assets/exercises/calf-raise.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "15-20",
+      "rir": "2-3",
+      "muscle": "腓肠肌 + 比目鱼肌",
+      "cue": "小腿后侧收缩,把脚跟尽可能抬高。",
+      "key": "幅度做满、顶点停 1 秒、下放慢。",
+      "mistake": "用膝盖弹、幅度半程。",
+      "when": "台阶/马路沿",
+      "alternatives": [
+        "calves-db"
+      ]
+    },
+    {
+      "id": "calves-db",
+      "name": "哑铃提踵",
+      "aliases": [
+        "哑铃提踵"
+      ],
+      "groupId": "calves",
+      "groupName": "小腿",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-calf-raise.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "15-20",
+      "rir": "2-3",
+      "muscle": "腓肠肌 + 比目鱼肌",
+      "cue": "同徒手,负重后小腿后侧更酸。",
+      "key": "一手扶稳、幅度做满;顶点停 1 秒。",
+      "mistake": "身体晃、憋气。",
+      "when": "有哑铃时",
+      "alternatives": [
+        "calves-bodyweight"
+      ]
+    },
+    {
+      "id": "back-inverted-row",
+      "name": "桌沿反向划船",
+      "aliases": [
+        "桌沿反向划船"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "自重",
+      "gif": "assets/exercises/inverted-row.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 斜方肌中下束",
+      "cue": "用背肌把胸拉向桌沿,手臂只是挂钩。",
+      "key": "肩胛后缩下沉、身体一条直线;拉到胸触桌沿。",
+      "mistake": "耸肩、只用手臂拉、髋下沉。",
+      "when": "在家用桌子",
+      "alternatives": [
+        "back-db-row",
+        "back-cable-row",
+        "back-pulldown",
+        "back-pullup"
+      ]
+    },
+    {
+      "id": "back-db-row",
+      "name": "单臂哑铃划船",
+      "aliases": [
+        "单臂哑铃划船",
+        "单臂俯身哑铃划船(左右)",
+        "单臂俯身哑铃划船"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-row.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "每侧 10-12",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 斜方肌 + 后束",
+      "cue": "肘往天花板方向拉,背阔肌/斜方肌下束发力。",
+      "key": "支撑手稳、脊柱中立、不转髋;顶点肘高于背、停 1 秒。",
+      "mistake": "腰甩、耸肩、重量过大(12.5kg 后段变形就降重)。",
+      "when": "有哑铃+凳子时",
+      "alternatives": [
+        "back-inverted-row",
+        "back-cable-row",
+        "back-pulldown",
+        "back-pullup"
+      ]
+    },
+    {
+      "id": "back-cable-row",
+      "name": "低位划船",
+      "aliases": [
+        "低位划船"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-row.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 斜方肌",
+      "cue": "用背把把手拉向腹部,肩胛后缩。",
+      "key": "躯干直立、核心收紧;拉时肘贴身。",
+      "mistake": "后仰借力、耸肩。",
+      "when": "你的龙门架「低位划船」",
+      "alternatives": [
+        "back-inverted-row",
+        "back-db-row",
+        "back-pulldown",
+        "back-pullup"
+      ]
+    },
+    {
+      "id": "back-pulldown",
+      "name": "高位下拉",
+      "aliases": [
+        "高位下拉"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-pulldown.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 二头 + 后束",
+      "cue": "用背肌把杆拉向胸口上方,想象肘往下压;不是手臂硬拉。",
+      "key": "肩胛下沉启动、躯干微后倾 10°、核心收紧;拉到上胸/锁骨,不要耸肩。",
+      "mistake": "身体后仰过多、只用手臂、半程。",
+      "when": "你的龙门架「可以往下拉」",
+      "alternatives": [
+        "back-inverted-row",
+        "back-db-row",
+        "back-cable-row",
+        "back-pullup"
+      ]
+    },
+    {
+      "id": "back-pullup",
+      "name": "引体向上",
+      "aliases": [
+        "引体向上"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/pullup.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "尽力",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 二头 + 核心",
+      "cue": "用背肌把身体拉起,想象肘往下压。",
+      "key": "肩胛下沉启动、核心收紧、不要摆腿借力。",
+      "mistake": "只用手臂、半程、耸肩。",
+      "when": "你的龙门架有引体杆",
+      "alternatives": [
+        "back-inverted-row",
+        "back-db-row",
+        "back-cable-row",
+        "back-pulldown"
+      ]
+    },
+    {
+      "id": "back-db-row-both",
+      "name": "双臂俯身哑铃划船",
+      "aliases": [
+        "双臂俯身哑铃划船",
+        "双臂划船"
+      ],
+      "groupId": "back",
+      "groupName": "背",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-row.gif",
+      "gifNote": "GIF 为单臂划船示范,俯身拉向髋部要点相同",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "背阔肌 + 中背",
+      "cue": "俯身 45 度定住,用背把哑铃拉向髋部,顶点停 1 秒。",
+      "key": "全程不耸肩;想『肘往后袋』不是『手拉铃』。",
+      "mistake": "起身借力、用二头拉、耸肩。",
+      "when": "单臂划船力竭后的补充/交替",
+      "alternatives": [
+        "back-inverted-row",
+        "back-db-row",
+        "back-cable-row",
+        "back-pulldown"
+      ]
+    },
+    {
+      "id": "rear-db-fly",
+      "name": "哑铃俯身反向飞鸟",
+      "aliases": [
+        "哑铃俯身反向飞鸟",
+        "反向飞鸟"
+      ],
+      "groupId": "rear-delts",
+      "groupName": "后束/上背",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-reverse-fly.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "三角肌后束 + 斜方肌",
+      "cue": "肩胛后缩,后束把手臂向两侧抬起。",
+      "key": "俯身背平、手臂微屈;抬到肩高停 1 秒。",
+      "mistake": "重量过大变成斜方肌/腰借力(一定用轻重量)。",
+      "when": "有小哑铃时",
+      "alternatives": [
+        "rear-cable-fly",
+        "rear-cable-facepull"
+      ]
+    },
+    {
+      "id": "rear-cable-fly",
+      "name": "高位绳索反向飞鸟/面拉",
+      "aliases": [
+        "高位绳索反向飞鸟/面拉",
+        "龙门架高位反向飞鸟",
+        "龙门架高位飞鸟",
+        "高位反向飞鸟"
+      ],
+      "groupId": "rear-delts",
+      "groupName": "后束/上背",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-reverse-fly.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "三角肌后束 + 肩袖",
+      "cue": "绳索向脸侧拉开,后束+上背收缩,前臂外旋。",
+      "key": "肘高于手腕、拉到耳朵两侧;不耸肩。",
+      "mistake": "重量过大、身体后仰。",
+      "when": "你的龙门架「高位飞鸟」",
+      "alternatives": [
+        "rear-db-fly",
+        "rear-cable-facepull"
+      ]
+    },
+    {
+      "id": "rear-cable-facepull",
+      "name": "绳索面拉",
+      "aliases": [
+        "绳索面拉",
+        "面拉"
+      ],
+      "groupId": "rear-delts",
+      "groupName": "后束/上背",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-reverse-fly.gif",
+      "gifNote": "GIF 为高位反向飞鸟示范,面拉终点更靠脸侧",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "三角肌后束 + 上背",
+      "cue": "绳索调到脸高,肘抬高往脸拉,末端拳头往后旋。",
+      "key": "沉肩;终点在脸前方收住,不必拉到脖子两侧。",
+      "mistake": "重量过大变成划船、身体后仰。",
+      "when": "后束感比反向飞鸟明确,二选一或都做",
+      "alternatives": [
+        "rear-db-fly",
+        "rear-cable-fly"
+      ]
+    },
+    {
+      "id": "core-plank",
+      "name": "平板支撑",
+      "aliases": [
+        "平板支撑",
+        "平板支撑(回家)"
+      ],
+      "groupId": "core",
+      "groupName": "核心",
+      "equipment": "自重",
+      "gif": "assets/exercises/plank.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "30-60 秒",
+      "rir": "2-3",
+      "muscle": "腹横肌 + 全核心",
+      "cue": "肚脐往脊柱方向收,全身一条直线。",
+      "key": "肘在肩下、不塌腰、不撅臀;正常呼吸。",
+      "mistake": "塌腰、憋气、臀太高。",
+      "when": "GIF 为负重版,动作相同;在家",
+      "alternatives": [
+        "core-cable-crunch"
+      ]
+    },
+    {
+      "id": "core-cable-crunch",
+      "name": "绳索卷腹",
+      "aliases": [
+        "绳索卷腹"
+      ],
+      "groupId": "core",
+      "groupName": "核心",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-crunch.gif",
+      "gifNote": "",
+      "sets": 2,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "腹直肌",
+      "cue": "用腹部把胸口拉向骨盆,不是用手拉绳。",
+      "key": "下背保持中立、动作慢;回放时控制。",
+      "mistake": "用手臂发力、下背反弓。",
+      "when": "龙门架高位绳索",
+      "alternatives": [
+        "core-plank"
+      ]
+    },
+    {
+      "id": "biceps-bodyweight",
+      "name": "徒手/毛巾弯举",
+      "aliases": [
+        "徒手/毛巾弯举",
+        "毛巾弯举"
+      ],
+      "groupId": "biceps",
+      "groupName": "二头",
+      "equipment": "自重",
+      "gif": "assets/exercises/bodyweight-curl.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-15",
+      "rir": "2-3",
+      "muscle": "肱二头肌",
+      "cue": "前臂向上弯时二头收缩,下放时拉伸。",
+      "key": "肘固定在体侧,不借力晃动。",
+      "mistake": "身体后仰借力、动作过快。",
+      "when": "在家用毛巾/弹力带",
+      "alternatives": [
+        "biceps-db-curl",
+        "biceps-cable-curl",
+        "biceps-barbell-curl",
+        "biceps-kb-curl"
+      ]
+    },
+    {
+      "id": "biceps-db-curl",
+      "name": "哑铃弯举",
+      "aliases": [
+        "哑铃弯举",
+        "哑铃弯举(左右)",
+        "哑铃弯举(壶铃)"
+      ],
+      "groupId": "biceps",
+      "groupName": "二头",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-curl.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "肱二头肌",
+      "cue": "弯举时二头鼓起,顶端轻旋前臂。",
+      "key": "肘固定在体侧,不晃动;下放 2-3 秒。",
+      "mistake": "用腰甩、只做半程。",
+      "when": "有哑铃时",
+      "alternatives": [
+        "biceps-bodyweight",
+        "biceps-cable-curl",
+        "biceps-barbell-curl",
+        "biceps-kb-curl"
+      ]
+    },
+    {
+      "id": "biceps-cable-curl",
+      "name": "绳索弯举",
+      "aliases": [
+        "绳索弯举"
+      ],
+      "groupId": "biceps",
+      "groupName": "二头",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-curl.gif",
+      "gifNote": "",
+      "sets": 3,
+      "reps": "12-15",
+      "rir": "2-3",
+      "muscle": "肱二头肌",
+      "cue": "持续张力下二头收缩,顶峰更明显。",
+      "key": "肘贴身、身体不后仰;回放到底。",
+      "mistake": "用身体后仰借力、肘前移。",
+      "when": "龙门架低位",
+      "alternatives": [
+        "biceps-bodyweight",
+        "biceps-db-curl",
+        "biceps-barbell-curl",
+        "biceps-kb-curl"
+      ]
+    },
+    {
+      "id": "legs-db-squat",
+      "name": "哑铃深蹲",
+      "aliases": [
+        "哑铃深蹲"
+      ],
+      "groupId": "legs",
+      "groupName": "腿(股四)",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-goblet-squat.gif",
+      "gifNote": "GIF 为高脚杯深蹲示范,蹲起轨迹相同",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "股四头肌 + 臀大肌",
+      "cue": "双手持哑铃垂于体侧或肩前,屈髋屈膝下蹲,大腿前侧与臀部发力站起。",
+      "key": "双脚与肩同宽、脚尖略外;膝盖对准脚尖不内扣;背部中立、核心收紧;下蹲至大腿平行地面或略低。",
+      "mistake": "膝盖内扣、脚跟离地、圆背前倾。",
+      "when": "有哑铃、做双侧下肢主项时",
+      "alternatives": [
+        "legs-bodyweight-squat",
+        "legs-db-goblet",
+        "legs-db-lunge"
+      ]
+    },
+    {
+      "id": "chest-pec-deck",
+      "name": "蝴蝶机夹胸",
+      "aliases": [
+        "蝴蝶机夹胸",
+        "下位蝴蝶胸肌训练器",
+        "蝴蝶机"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "器械",
+      "gif": "assets/exercises/cable-fly.gif",
+      "gifNote": "GIF 为绳索夹胸示范,夹胸轨迹相同",
+      "sets": 3,
+      "reps": "10-15",
+      "rir": "2-3",
+      "muscle": "胸大肌(内侧/中缝)",
+      "cue": "大臂贴靠垫,用胸肌把双臂向中间合拢,顶点挤压 1 秒。",
+      "key": "肩胛后收贴靠背、肘微屈固定;回放控制到胸肌被拉开,不撞配重。",
+      "mistake": "耸肩、手肘过度弯曲变成推、重量过大靠惯性。",
+      "when": "健身房有蝴蝶机/夹胸器时",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-db-fly"
+      ]
+    },
+    {
+      "id": "biceps-barbell-curl",
+      "name": "杠铃弯举",
+      "aliases": [
+        "杠铃弯举"
+      ],
+      "groupId": "biceps",
+      "groupName": "二头",
+      "equipment": "杠铃",
+      "gif": "assets/exercises/db-curl.gif",
+      "gifNote": "GIF 为哑铃弯举示范,肘位固定要点相同",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "肱二头肌",
+      "cue": "肘固定体侧,前臂向上弯举,二头顶峰收缩。",
+      "key": "握距与肩同宽或略窄;身体不后仰借力;下放 2-3 秒控制。",
+      "mistake": "用腰甩起、肘前移、半程。",
+      "when": "有杠铃/直杆时",
+      "alternatives": [
+        "biceps-bodyweight",
+        "biceps-db-curl",
+        "biceps-cable-curl",
+        "biceps-kb-curl"
+      ]
+    },
+    {
+      "id": "biceps-kb-curl",
+      "name": "壶铃弯举",
+      "aliases": [
+        "壶铃弯举",
+        "哑铃弯举(壶铃)"
+      ],
+      "groupId": "biceps",
+      "groupName": "二头",
+      "equipment": "哑铃",
+      "gif": "assets/exercises/db-curl.gif",
+      "gifNote": "GIF 为哑铃弯举示范,对握要点相同",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "肱二头肌 + 肱肌",
+      "cue": "同哑铃弯举,壶铃对握更偏中性与肱肌。",
+      "key": "肘贴身、不耸肩;左右可分开做,弱侧先做。",
+      "mistake": "身体晃动借力、只做半程。",
+      "when": "有壶铃或轻哑铃时",
+      "alternatives": [
+        "biceps-bodyweight",
+        "biceps-db-curl",
+        "biceps-cable-curl",
+        "biceps-barbell-curl"
+      ]
+    },
+    {
+      "id": "shoulders-barbell-press",
+      "name": "杠铃肩上推举",
+      "aliases": [
+        "杠铃肩上推举",
+        "杠铃推举"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "杠铃",
+      "gif": "assets/exercises/db-shoulder-press.gif",
+      "gifNote": "GIF 为哑铃肩推示范,推举轨迹相同",
+      "sets": 3,
+      "reps": "8-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束 + 中束",
+      "cue": "杠铃从锁骨前方推起至头顶上方,肩前中束发力。",
+      "key": "握距略宽于肩、小臂垂直;核心收紧、不反弓腰;下放到下巴/锁骨高度。",
+      "mistake": "后仰借力、耸肩、手腕后折。",
+      "when": "有杠铃架或可安全起杠时",
+      "alternatives": [
+        "shoulders-pike",
+        "shoulders-db-press",
+        "shoulders-cable-press",
+        "shoulders-smith-press"
+      ]
+    },
+    {
+      "id": "chest-knee-pushup",
+      "name": "跪姿俯卧撑",
+      "aliases": [
+        "跪姿俯卧撑"
+      ],
+      "groupId": "chest",
+      "groupName": "胸",
+      "equipment": "自重",
+      "gif": "assets/exercises/pushup.gif",
+      "gifNote": "GIF 为标准俯卧撑示范,跪姿降低难度",
+      "sets": 3,
+      "reps": "8-15",
+      "rir": "2-3",
+      "muscle": "胸大肌 + 三头 + 前束",
+      "cue": "膝盖着地,身体从头到膝一条直线,胸肌发力推起。",
+      "key": "手在肩下略宽;肘约 45°;下放到胸接近地面;不塌腰。",
+      "mistake": "臀部后坐、塌腰、手肘外撇。",
+      "when": "入门/热身/标准俯卧撑做不满时",
+      "alternatives": [
+        "chest-pushup",
+        "chest-wide-pushup",
+        "chest-db-press",
+        "chest-db-fly"
+      ]
+    },
+    {
+      "id": "warmup-shoulder",
+      "name": "站姿肩部深层激活",
+      "aliases": [
+        "站姿肩部深层激活",
+        "站姿肩部深层激活(跟练)"
+      ],
+      "groupId": "warmup",
+      "groupName": "热身",
+      "equipment": "热身",
+      "gif": "",
+      "gifNote": "跟练热身动作",
+      "sets": 1,
+      "reps": "10-15",
+      "rir": "—",
+      "muscle": "肩袖 + 肩胛稳定肌",
+      "cue": "肩膀画圈/外旋激活,找到肩胛下沉后缩。",
+      "key": "动作慢、幅度小;不耸肩;配合呼吸。",
+      "mistake": "甩太快、用腰代偿。",
+      "when": "训练前热身",
+      "alternatives": [
+        "warmup-arm-circles",
+        "warmup-chest-open",
+        "warmup-chest-stretch"
+      ]
+    },
+    {
+      "id": "warmup-arm-circles",
+      "name": "手臂环绕",
+      "aliases": [
+        "手臂环绕"
+      ],
+      "groupId": "warmup",
+      "groupName": "热身",
+      "equipment": "热身",
+      "gif": "",
+      "gifNote": "跟练热身动作",
+      "sets": 1,
+      "reps": "10-15",
+      "rir": "—",
+      "muscle": "肩关节 + 胸椎",
+      "cue": "双臂伸直前后画圈,逐渐加大幅度。",
+      "key": "核心收紧,不塌腰;向后画圈时打开胸口。",
+      "mistake": "幅度过大导致耸肩。",
+      "when": "训练前热身",
+      "alternatives": [
+        "warmup-shoulder",
+        "warmup-chest-open",
+        "warmup-chest-stretch"
+      ]
+    },
+    {
+      "id": "warmup-chest-open",
+      "name": "扩胸",
+      "aliases": [
+        "扩胸"
+      ],
+      "groupId": "warmup",
+      "groupName": "热身",
+      "equipment": "热身",
+      "gif": "",
+      "gifNote": "跟练热身动作",
+      "sets": 1,
+      "reps": "10-15",
+      "rir": "—",
+      "muscle": "胸大肌 + 肩前侧",
+      "cue": "双手打开向后扩胸,拉伸胸肩前侧。",
+      "key": "沉肩、不挺肚子;缓慢呼吸。",
+      "mistake": "耸肩、过度反弓腰。",
+      "when": "训练前热身",
+      "alternatives": [
+        "warmup-shoulder",
+        "warmup-arm-circles",
+        "warmup-chest-stretch"
+      ]
+    },
+    {
+      "id": "warmup-chest-stretch",
+      "name": "胸部拉伸",
+      "aliases": [
+        "胸部拉伸"
+      ],
+      "groupId": "warmup",
+      "groupName": "热身",
+      "equipment": "热身",
+      "gif": "",
+      "gifNote": "跟练拉伸动作",
+      "sets": 1,
+      "reps": "20-30 秒",
+      "rir": "—",
+      "muscle": "胸大肌 + 前束",
+      "cue": "扶墙/门框拉伸胸肌,保持呼吸。",
+      "key": "肘略低于肩、身体轻微前倾;不憋气。",
+      "mistake": "拉伸到刺痛、耸肩。",
+      "when": "练后放松",
+      "alternatives": [
+        "warmup-shoulder",
+        "warmup-arm-circles",
+        "warmup-chest-open"
+      ]
+    }
+  ]
+}

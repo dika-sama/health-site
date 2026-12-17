@@ -1,0 +1,21 @@
+{
+  "devices": [
+    {
+      "id": "legacy_scale",
+      "name": "旧体脂秤",
+      "type": "4 电极 BIA",
+      "startDate": "2026-10-16",
+      "endDate": "2026-12-16",
+      "accent": "#7C8AA5",
+      "note": "2026-12-17 换秤前的历史记录;缺少 deviceId 的记录默认归入此设备"
+    },
+    {
+      "id": "xiaomi_s800",
+      "name": "米家八电极体脂秤 S800",
+      "type": "8 电极 BIA",
+      "startDate": "2026-12-17",
+      "accent": "#FF6A3D",
+      "note": "新秤从首次记录重新建立基线;不同设备之间不直接比较绝对值"
+    }
+  ]
+}
