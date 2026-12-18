@@ -685,7 +685,7 @@ function normalizeLogs() {
       const parsed = parseLoad(it.reps);
       return { name: it.name, exId: exId, groupId: gid, sets: sets, reps: it.reps || '', maxWeight: parsed.maxWeight, topReps: parsed.topReps };
     });
-    const session = sessionOfGroups(groups);
+    const session = r.session || sessionOfGroups(groups);
     return { date: r.date, items: items, note: r.note || '', groups: groups, session: session, totalSets: items.reduce((a, b) => a + b.sets, 0) };
   }).sort((a, b) => a.date < b.date ? -1 : 1);
 }

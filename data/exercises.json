@@ -357,7 +357,8 @@
       "id": "triceps-db-ext",
       "name": "哑铃颈后臂屈伸",
       "aliases": [
-        "哑铃颈后臂屈伸"
+        "哑铃颈后臂屈伸",
+        "仰卧哑铃臂屈伸"
       ],
       "groupId": "triceps",
       "groupName": "三头",
@@ -690,7 +691,8 @@
       "id": "back-inverted-row",
       "name": "桌沿反向划船",
       "aliases": [
-        "桌沿反向划船"
+        "桌沿反向划船",
+        "斜向反向划船"
       ],
       "groupId": "back",
       "groupName": "背",
