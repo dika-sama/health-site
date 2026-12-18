@@ -203,18 +203,22 @@
   .seg-cell .v small { font-size: 11px; font-weight: 500; color: var(--muted); }
   .seg-cell.warn { background: var(--amber-soft); border-color: #f7dfb8; }
   .seg-cell.ok { background: var(--green-soft); border-color: #c9ebd9; }
-  .seg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-  .seg-toggle { display: inline-flex; background: #eef0f6; border-radius: 12px; padding: 3px; gap: 2px; }
-  .seg-toggle button { border: 0; background: transparent; padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .seg-toggle button i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .seg-toggle button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
-  .seg-stage { max-width: 420px; margin: 4px auto 0; }
-  .seg-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .seg-stage svg text { font-family: var(--font); }
+  .seg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .seg-panel { background: #fbfcfe; border: 1px solid #eef0f6; border-radius: 14px; padding: 8px 2px 2px; min-width: 0; }
+  .seg-panel.fat { background: linear-gradient(180deg, #fff9f0 0%, #fff 55%); }
+  .seg-panel.muscle { background: linear-gradient(180deg, #f1fbf6 0%, #fff 55%); }
+  .seg-ph { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #5b6377; }
+  .seg-ph i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .seg-ph b { font-size: 12px; font-weight: 800; }
+  .seg-panel.fat .seg-ph b { color: #C66A08; }
+  .seg-panel.muscle .seg-ph b { color: #0B8250; }
+  .seg-fig { max-width: 250px; margin: 0 auto; }
+  .seg-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .seg-fig svg text { font-family: var(--font); }
   .seg-part { cursor: pointer; transition: opacity .18s; }
-  .seg-part.dim { opacity: .28; }
-  .seg-label { cursor: pointer; transition: opacity .18s; }
-  .seg-label.dim { opacity: .35; }
+  .seg-part.dim { opacity: .22; }
+  .seg-lbl { cursor: pointer; transition: opacity .18s; }
+  .seg-lbl.dim { opacity: .28; }
   .seg-detail { margin-top: 4px; background: #f8f9fc; border: 1px solid #eef0f6; border-radius: 14px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: #4b5468; }
   .seg-detail.focus { background: #fff; border-color: #dfe4ee; box-shadow: 0 2px 10px rgba(16,24,40,.05); }
   .seg-detail b { font-size: 13px; color: var(--text); }
@@ -540,7 +544,7 @@ const state = {
   bodyRaw: [], body: [], daily: {}, training: null, exercises: null, logRaw: [], log: [],
   reviews: [], knowledge: [], goals: [], config: {}, devices: [], device: 'all',
   exById: {}, aliasKeys: [], page: 'overview', trainSession: 'all', trainEquip: 'all',
-  exQuery: '', exGroup: 'all', libEquip: 'all', kbId: null, reviewIdx: 0, kbTab: 'articles', segMetric: 'muscle', segFocus: null
+  exQuery: '', exGroup: 'all', libEquip: 'all', kbId: null, reviewIdx: 0, kbTab: 'articles', segFocus: null
 };
 const charts = {};
 
@@ -1411,75 +1415,77 @@ function renderBodyPage() {
 }
 
 /* =========================================================
-   节段分析（立体人体图）
+   节段分析（立体人体图 · 脂肪 / 肌肉 并列）
    ========================================================= */
 const SEG_DEFS = [
-  { key: 'leftArm', name: '左上肢', x: 100, y: 112, anchor: 'end', lx1: 108, lx2: 122, ly: 132, dot: [126, 132] },
-  { key: 'rightArm', name: '右上肢', x: 260, y: 112, anchor: 'start', lx1: 252, lx2: 238, ly: 132, dot: [234, 132] },
-  { key: 'trunk', name: '躯干', x: 270, y: 194, anchor: 'start', lx1: 264, lx2: 220, ly: 207, dot: [216, 207] },
-  { key: 'leftLeg', name: '左下肢', x: 100, y: 322, anchor: 'end', lx1: 108, lx2: 140, ly: 338, dot: [146, 338] },
-  { key: 'rightLeg', name: '右下肢', x: 260, y: 322, anchor: 'start', lx1: 252, lx2: 220, ly: 338, dot: [214, 338] }
+  { key: 'leftArm', name: '左上肢', x: 46, y: 118, anchor: 'end' },
+  { key: 'rightArm', name: '右上肢', x: 154, y: 118, anchor: 'start' },
+  { key: 'trunk', name: '躯干', x: 154, y: 160, anchor: 'start' },
+  { key: 'leftLeg', name: '左下肢', x: 46, y: 244, anchor: 'end' },
+  { key: 'rightLeg', name: '右下肢', x: 154, y: 244, anchor: 'start' }
 ];
-const SEG_PATHS = {
-  leftArm: 'M146 86 C134 88 126 96 122 110 C118 126 117 140 113 156 C109 172 102 190 97 208 C93 222 89 236 88 246 C87 254 94 258 101 256 C108 253 109 246 111 238 C116 222 122 206 127 190 C132 174 137 160 140 146 C142 136 145 124 150 112 Z',
-  trunk: 'M180 80 C169 80 157 83 148 89 C140 94 136 104 137 116 C139 132 146 148 148 164 C150 178 147 192 142 206 C139 216 144 230 156 236 C164 240 172 241 180 241 C188 241 196 240 204 236 C216 230 221 216 218 206 C213 192 210 178 212 164 C214 148 221 132 223 116 C224 104 220 94 212 89 C203 83 191 80 180 80 Z',
-  leftLeg: 'M145 224 C135 238 130 254 130 274 C130 292 135 302 136 316 C137 330 132 342 132 358 C132 372 136 382 137 394 C135 400 131 408 134 414 L160 414 C165 410 163 400 160 392 C157 380 159 364 163 348 C168 328 174 306 177 284 C179 270 180 254 180 242 C170 240 157 234 145 224 Z'
+const SEG_PARTS = {
+  head: 'M100 6 C89 6 81 15 81 27 C81 38 89 47 100 47 C111 47 119 38 119 27 C119 15 111 6 100 6 Z',
+  neck: 'M92 42 L92 58 Q100 64 108 58 L108 42 Z',
+  torso: 'M100 56 C88 56 76 60 69 67 C65 71 64 80 67 91 C70 104 73 118 74 132 C75 144 72 156 70 168 C68 180 72 190 84 195 C90 197 95 198 100 198 C105 198 110 197 116 195 C128 190 132 180 130 168 C128 156 125 144 126 132 C127 118 130 104 133 91 C136 80 135 71 131 67 C124 60 112 56 100 56 Z',
+  armL: 'M72 68 C64 72 60 84 58 98 C56 114 54 130 51 148 C48 166 45 182 44 196 C43 204 47 210 53 210 C59 210 61 203 62 196 C64 180 67 164 70 148 C73 132 78 116 81 102 C83 92 81 80 77 72 Z',
+  legL: 'M72 176 C68 194 68 214 70 234 C72 254 74 272 75 290 C75 300 77 312 82 318 C86 322 94 320 96 314 C97 306 94 296 93 284 C92 266 93 248 96 230 C98 214 99 200 99 186 C98 180 80 174 72 176 Z'
+};
+const SEG_PALETTE = {
+  fat: { top: '#FFE7B8', mid: '#FFAD45', bot: '#DB7A0B', val: '#C66808', dot: '#FFB23F' },
+  muscle: { top: '#B4F5D4', mid: '#3BCB8B', bot: '#0B8250', val: '#0B8250', dot: '#2FBF7A' }
 };
 
 function segNum(obj, k) {
   return obj && obj[k] != null && isFinite(obj[k]) ? Number(obj[k]) : null;
 }
 
-function renderSegmental(latest) {
-  const sf = latest.segmentalFat, sm = latest.segmentalMuscle;
-  if (!sf && !sm) return '';
-  const isFat = state.segMetric === 'fat';
-  const active = isFat ? sf : sm;
-  const other = isFat ? sm : sf;
-  const focus = state.segFocus;
-  const mainColor = isFat ? '#D9780A' : '#0D8551';
-  const softColor = isFat ? '#FFB23F' : '#2FBF7A';
-  const gradId = isFat ? 'segGradFat' : 'segGradMuscle';
-  const glowId = isFat ? 'segGlowFat' : 'segGlowMuscle';
-  let sumFat = 0, sumMus = 0;
-  SEG_DEFS.forEach(s => { const a = segNum(sf, s.key), b = segNum(sm, s.key); if (a != null) sumFat += a; if (b != null) sumMus += b; });
-
-  let svg = '<svg viewBox="0 0 360 432" role="img" aria-label="节段分析人体图">';
+function segFigureSvg(kind, data, focus) {
+  const c = SEG_PALETTE[kind];
+  const k = kind;
+  let svg = '<svg viewBox="0 0 200 336" role="img" aria-label="' + (kind === 'fat' ? '节段脂肪分布' : '节段肌肉分布') + '">';
   svg += '<defs>' +
-    '<radialGradient id="segGradFat" cx="36%" cy="28%" r="82%"><stop offset="0%" stop-color="#FFE4AB"/><stop offset="42%" stop-color="#FFB23F"/><stop offset="100%" stop-color="#D9780A"/></radialGradient>' +
-    '<radialGradient id="segGradMuscle" cx="36%" cy="28%" r="82%"><stop offset="0%" stop-color="#9AF0C2"/><stop offset="42%" stop-color="#2FBF7A"/><stop offset="100%" stop-color="#0D8551"/></radialGradient>' +
-    '<linearGradient id="segBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eef1f7"/><stop offset="100%" stop-color="#d6dce9"/></linearGradient>' +
-    '<filter id="segShadow" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1d2433" flood-opacity="0.18"/></filter>' +
-    '<filter id="segGlowFat" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FFB23F" flood-opacity="0.85"/></filter>' +
-    '<filter id="segGlowMuscle" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#2FBF7A" flood-opacity="0.85"/></filter>' +
-    '<filter id="segSoft"><feGaussianBlur stdDeviation="7"/></filter>' +
+    '<linearGradient id="seg-g-' + k + '" x1="0.05" y1="0" x2="0.95" y2="1"><stop offset="0" stop-color="' + c.top + '"/><stop offset="0.42" stop-color="' + c.mid + '"/><stop offset="1" stop-color="' + c.bot + '"/></linearGradient>' +
+    '<linearGradient id="seg-h-' + k + '" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#fff" stop-opacity="0.72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+    '<filter id="seg-sh-' + k + '" x="-30%" y="-15%" width="160%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1d2433" flood-opacity="0.20"/></filter>' +
     '</defs>';
-  svg += '<ellipse cx="180" cy="421" rx="92" ry="9" fill="#1d2433" opacity="0.13" filter="url(#segSoft)"/>';
-  svg += '<g fill="url(#segBase)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="180" cy="40" rx="17" ry="21"/><path d="M170 56 L170 82 Q180 90 190 82 L190 56 Z"/></g>';
-  function part(dKey, segKey, mirrored) {
-    const d = SEG_PATHS[dKey];
-    if (!d) return '';
-    const cls = 'seg-part' + (focus && focus !== segKey ? ' dim' : '');
-    const f = focus === segKey ? ' filter="url(#' + glowId + ')"' : '';
-    const p = '<path class="' + cls + '" data-seg="' + segKey + '" d="' + d + '" fill="url(#' + gradId + ')" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' + f + '/>';
-    return mirrored ? '<g transform="translate(360 0) scale(-1 1)">' + p + '</g>' : p;
+  svg += '<ellipse cx="100" cy="331" rx="46" ry="4.5" fill="#1d2433" opacity="0.10"/>';
+  function part(path, seg, mirror) {
+    const dim = focus && focus !== seg ? ' dim' : '';
+    const pth = '<path class="seg-part' + dim + '" data-seg="' + seg + '" d="' + path + '" fill="url(#seg-g-' + k + ')" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+    return mirror ? '<g transform="translate(200 0) scale(-1 1)">' + pth + '</g>' : pth;
   }
-  svg += '<g filter="url(#segShadow)">' + part('leftLeg', 'leftLeg', false) + part('leftLeg', 'rightLeg', true) + part('leftArm', 'leftArm', false) + part('leftArm', 'rightArm', true) + part('trunk', 'trunk', false) + '</g>';
-
+  svg += '<g filter="url(#seg-sh-' + k + ')">' +
+    part(SEG_PARTS.neck, 'neck', false) + part(SEG_PARTS.head, 'head', false) +
+    part(SEG_PARTS.legL, 'leftLeg', false) + part(SEG_PARTS.legL, 'rightLeg', true) +
+    part(SEG_PARTS.armL, 'leftArm', false) + part(SEG_PARTS.armL, 'rightArm', true) +
+    part(SEG_PARTS.torso, 'trunk', false) + '</g>';
+  svg += '<ellipse cx="86" cy="86" rx="9" ry="22" fill="url(#seg-h-' + k + ')" opacity="0.75" transform="rotate(-8 86 86)"/>';
+  svg += '<ellipse cx="93" cy="22" rx="5" ry="8" fill="url(#seg-h-' + k + ')" opacity="0.9"/>';
+  svg += '<ellipse cx="81" cy="236" rx="4.5" ry="30" fill="url(#seg-h-' + k + ')" opacity="0.55" transform="rotate(3 81 236)"/>';
+  svg += '<ellipse cx="58" cy="130" rx="3.2" ry="26" fill="url(#seg-h-' + k + ')" opacity="0.55" transform="rotate(6 58 130)"/>';
   SEG_DEFS.forEach(s => {
-    const v = segNum(active, s.key);
-    const ov = segNum(other, s.key);
+    const v = segNum(data, s.key);
     const dim = focus && focus !== s.key ? ' dim' : '';
-    svg += '<g class="seg-label' + dim + '" data-seg="' + s.key + '">' +
-      '<line x1="' + s.lx1 + '" y1="' + s.ly + '" x2="' + s.lx2 + '" y2="' + s.ly + '" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>' +
-      '<line x1="' + s.lx1 + '" y1="' + s.ly + '" x2="' + s.lx2 + '" y2="' + s.ly + '" stroke="#cfd5e1" stroke-width="1.3" stroke-dasharray="2 3"/>' +
-      '<circle cx="' + s.dot[0] + '" cy="' + s.dot[1] + '" r="3.4" fill="' + softColor + '" stroke="#fff" stroke-width="1.6"/>' +
-      '<text x="' + s.x + '" y="' + s.y + '" text-anchor="' + s.anchor + '" font-size="12" font-weight="600" fill="#7a8296">' + s.name + '</text>' +
-      '<text x="' + s.x + '" y="' + (s.y + 27) + '" text-anchor="' + s.anchor + '" font-size="23" font-weight="800" fill="' + mainColor + '">' + (v == null ? '—' : fmtNum(v, 1)) + '<tspan font-size="11" font-weight="600" fill="#7a8296" dx="2">kg</tspan></text>' +
-      (ov == null ? '' : '<text x="' + s.x + '" y="' + (s.y + 44) + '" text-anchor="' + s.anchor + '" font-size="11" fill="#9aa3b5">' + (isFat ? '肌肉 ' : '脂肪 ') + fmtNum(ov, 1) + ' kg</text>') +
+    svg += '<g class="seg-lbl' + dim + '" data-seg="' + s.key + '">' +
+      '<text x="' + s.x + '" y="' + s.y + '" text-anchor="' + s.anchor + '" font-size="10" font-weight="600" fill="#8a92a6">' + s.name + '</text>' +
+      '<text x="' + s.x + '" y="' + (s.y + 17) + '" text-anchor="' + s.anchor + '" font-size="16" font-weight="800" fill="' + c.val + '">' + (v == null ? '—' : fmtNum(v, 1)) + '<tspan font-size="9" font-weight="600" fill="#8a92a6" dx="1">kg</tspan></text>' +
       '</g>';
   });
   svg += '</svg>';
+  return svg;
+}
+
+function renderSegmental(latest) {
+  const sf = latest.segmentalFat, sm = latest.segmentalMuscle;
+  if (!sf && !sm) return '';
+  const focus = state.segFocus;
+  let sumFat = 0, sumMus = 0;
+  SEG_DEFS.forEach(s => { const a = segNum(sf, s.key), b = segNum(sm, s.key); if (a != null) sumFat += a; if (b != null) sumMus += b; });
+
+  let pair = '';
+  pair += '<div class="seg-panel fat"><div class="seg-ph"><i style="background:' + SEG_PALETTE.fat.dot + '"></i>节段脂肪 <b>' + fmtNum(sumFat, 1) + ' kg</b></div><div class="seg-fig">' + (sf ? segFigureSvg('fat', sf, focus) : '') + '</div></div>';
+  pair += '<div class="seg-panel muscle"><div class="seg-ph"><i style="background:' + SEG_PALETTE.muscle.dot + '"></i>节段肌肉 <b>' + fmtNum(sumMus, 1) + ' kg</b></div><div class="seg-fig">' + (sm ? segFigureSvg('muscle', sm, focus) : '') + '</div></div>';
 
   let detail = '';
   const fDef = focus ? SEG_DEFS.filter(x => x.key === focus)[0] : null;
@@ -1490,8 +1496,9 @@ function renderSegmental(latest) {
     if (m != null) p2 += '<span><i class="sdot" style="background:#2FBF7A"></i>肌肉 <b>' + fmtNum(m, 1) + ' kg</b>' + (sumMus > 0 ? ' · 占节段 ' + fmtNum(m / sumMus * 100, 1) + '%' : '') + '</span>';
     detail = '<div class="seg-detail focus"><b>' + fDef.name + '</b>' + p2 + '<span class="seg-tip">再点一次取消</span></div>';
   } else {
-    detail = '<div class="seg-detail"><span>👆 点身体部位或数值看该节段占比</span><span class="seg-tip">节段合计 脂肪 <b>' + fmtNum(sumFat, 1) + ' kg</b> · 肌肉 <b>' + fmtNum(sumMus, 1) + ' kg</b></span></div>';
+    detail = '<div class="seg-detail"><span>👆 点身体部位或数值看该节段占比</span><span class="seg-tip">左图脂肪 · 右图肌肉 · 同比例对照</span></div>';
   }
+
   function balChip(label, l, r) {
     if (l == null || r == null) return '';
     const diff = Math.abs(l - r);
@@ -1500,20 +1507,13 @@ function renderSegmental(latest) {
     return '<div class="bal ' + (ok ? 'ok' : 'warn') + '"><div class="k">' + label + '</div><div class="v">' + (ok ? '均衡' : '有差异') + '</div><div class="s">左右差 ' + fmtNum(diff, 1) + ' kg</div></div>';
   }
   let bal = '';
-  bal += balChip('上肢均衡 · ' + (isFat ? '脂肪' : '肌肉'), segNum(active, 'leftArm'), segNum(active, 'rightArm'));
-  bal += balChip('下肢均衡 · ' + (isFat ? '脂肪' : '肌肉'), segNum(active, 'leftLeg'), segNum(active, 'rightLeg'));
+  bal += balChip('上肢均衡 · 肌肉', segNum(sm, 'leftArm'), segNum(sm, 'rightArm'));
+  bal += balChip('下肢均衡 · 肌肉', segNum(sm, 'leftLeg'), segNum(sm, 'rightLeg'));
   bal += '<div class="bal"><div class="k">节段总量</div><div class="v">' + fmtNum(sumFat + sumMus, 1) + '<small> kg</small></div><div class="s">脂肪 ' + fmtNum(sumFat, 1) + ' · 肌肉 ' + fmtNum(sumMus, 1) + '</div></div>';
 
   return '<div class="card" style="margin-top:14px">' +
     '<h2>🧍 节段分析 <span class="sub">' + latest.date + ' · ' + esc(deviceName(latest.deviceId)) + '</span></h2>' +
-    '<div class="seg-head">' +
-      '<div class="seg-toggle">' +
-        '<button type="button" data-segmetric="fat"' + (isFat ? ' class="active"' : '') + '><i style="background:#FFB23F"></i>节段脂肪</button>' +
-        '<button type="button" data-segmetric="muscle"' + (!isFat ? ' class="active"' : '') + '><i style="background:#2FBF7A"></i>节段肌肉</button>' +
-      '</div>' +
-      '<span class="hint">立体人体图 · 点部位看详情</span>' +
-    '</div>' +
-    '<div class="seg-stage">' + svg + '</div>' +
+    '<div class="seg-pair">' + pair + '</div>' +
     detail +
     '<div class="seg-balance">' + bal + '</div>' +
   '</div>';
@@ -1525,9 +1525,6 @@ function renderSegmentalCard(latest) {
   const html = renderSegmental(latest);
   seg.innerHTML = html;
   if (!html) return;
-  seg.querySelectorAll('[data-segmetric]').forEach(b => {
-    b.onclick = () => { state.segMetric = b.dataset.segmetric; state.segFocus = null; renderSegmentalCard(latest); };
-  });
   seg.querySelectorAll('[data-seg]').forEach(el => {
     el.onclick = () => { const k = el.dataset.seg; state.segFocus = state.segFocus === k ? null : k; renderSegmentalCard(latest); };
   });
