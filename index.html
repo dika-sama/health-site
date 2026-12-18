@@ -203,6 +203,31 @@
   .seg-cell .v small { font-size: 11px; font-weight: 500; color: var(--muted); }
   .seg-cell.warn { background: var(--amber-soft); border-color: #f7dfb8; }
   .seg-cell.ok { background: var(--green-soft); border-color: #c9ebd9; }
+  .seg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .seg-toggle { display: inline-flex; background: #eef0f6; border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg-toggle button { border: 0; background: transparent; padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .seg-toggle button i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .seg-toggle button.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(16,24,40,.1); }
+  .seg-stage { max-width: 420px; margin: 4px auto 0; }
+  .seg-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .seg-stage svg text { font-family: var(--font); }
+  .seg-part { cursor: pointer; transition: opacity .18s; }
+  .seg-part.dim { opacity: .28; }
+  .seg-label { cursor: pointer; transition: opacity .18s; }
+  .seg-label.dim { opacity: .35; }
+  .seg-detail { margin-top: 4px; background: #f8f9fc; border: 1px solid #eef0f6; border-radius: 14px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: #4b5468; }
+  .seg-detail.focus { background: #fff; border-color: #dfe4ee; box-shadow: 0 2px 10px rgba(16,24,40,.05); }
+  .seg-detail b { font-size: 13px; color: var(--text); }
+  .seg-detail .sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+  .seg-detail .seg-tip { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .seg-balance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .seg-balance .bal { background: #f8f9fc; border: 1px solid #eef0f6; border-radius: 12px; padding: 9px 8px; text-align: center; min-width: 0; }
+  .seg-balance .bal .k { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg-balance .bal .v { font-size: 15px; font-weight: 800; margin-top: 1px; }
+  .seg-balance .bal .v small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .seg-balance .bal .s { font-size: 10.5px; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+  .seg-balance .bal.ok .v { color: #137a4d; }
+  .seg-balance .bal.warn .v { color: #96600f; }
   table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
   table.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   table.tbl td { padding: 8px 8px; border-bottom: 1px solid #f1f3f8; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -515,7 +540,7 @@ const state = {
   bodyRaw: [], body: [], daily: {}, training: null, exercises: null, logRaw: [], log: [],
   reviews: [], knowledge: [], goals: [], config: {}, devices: [], device: 'all',
   exById: {}, aliasKeys: [], page: 'overview', trainSession: 'all', trainEquip: 'all',
-  exQuery: '', exGroup: 'all', libEquip: 'all', kbId: null, reviewIdx: 0, kbTab: 'articles'
+  exQuery: '', exGroup: 'all', libEquip: 'all', kbId: null, reviewIdx: 0, kbTab: 'articles', segMetric: 'muscle', segFocus: null
 };
 const charts = {};
 
@@ -579,7 +604,8 @@ async function boot() {
     normalizeLogs();
     state.body = state.bodyRaw.map(deriveBody).sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
     const latest = state.body.length ? state.body[state.body.length - 1] : null;
-    state.device = 'all';
+    const hasS800 = state.body.some(r => r.deviceId === 'xiaomi_s800');
+    state.device = hasS800 ? 'xiaomi_s800' : (latest ? latest.deviceId : 'all');
     bindEvents();
     renderAll();
     const initial = (location.hash || '').replace('#', '');
@@ -1274,7 +1300,8 @@ function renderDeviceRow() {
   state.body.forEach(r => { counts[r.deviceId] = (counts[r.deviceId] || 0) + 1; });
   const allCount = state.body.length;
   let html = '<button class="device-pill' + (state.device === 'all' ? ' active' : '') + '" data-dev="all"><i style="background:#9aa3b5"></i>全部设备 <small>' + allCount + ' 条</small></button>';
-  state.devices.forEach(d => {
+  const devOrder = state.devices.slice().sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || '')));
+  devOrder.forEach(d => {
     const n = counts[d.id] || 0;
     html += '<button class="device-pill' + (state.device === d.id ? ' active' : '') + '" data-dev="' + esc(d.id) + '"><i style="background:' + deviceColor(d.id) + '"></i>' + esc(d.name) + ' <small>' + n + ' 条</small></button>';
   });
@@ -1334,7 +1361,8 @@ function renderBodyPage() {
   }
   function diffText(metric, unit, digits) {
     const prev = prevWith(metric);
-    if (!prev || latest[metric] == null) return '';
+    if (latest[metric] == null) return '';
+    if (!prev) return '基线记录 · 同设备首条';
     const d = latest[metric] - prev[metric];
     if (Math.abs(d) < 0.05) return '较 ' + shortDate(prev.date) + ' 持平';
     return '较 ' + shortDate(prev.date) + ' ' + (d > 0 ? '+' : '') + fmtNum(d, digits == null ? 1 : digits) + (unit || '');
@@ -1367,16 +1395,7 @@ function renderBodyPage() {
   snap.innerHTML = '<div class="card" style="margin-top:12px"><h2>📸 最新身体成分 <span class="sub">' + latest.date + ' · ' + esc(deviceName(latest.deviceId)) + '</span></h2>' + html + '</div>';
 
   // segmental
-  const sf = latest.segmentalFat, sm = latest.segmentalMuscle;
-  if (sf || sm) {
-    const keys = [['leftArm', '左上肢'], ['rightArm', '右上肢'], ['trunk', '躯干'], ['leftLeg', '左下肢'], ['rightLeg', '右下肢']];
-    let sh = '';
-    if (sf) sh += '<div style="margin-top:8px"><div class="hint" style="margin-bottom:6px">节段脂肪 (kg)</div><div class="seg-grid">' + keys.map(k => '<div class="seg-cell warn"><div class="k">' + k[1] + '</div><div class="v">' + (sf[k[0]] == null ? '—' : fmtNum(sf[k[0]], 1)) + '<small> kg</small></div></div>').join('') + '</div></div>';
-    if (sm) sh += '<div style="margin-top:12px"><div class="hint" style="margin-bottom:6px">节段肌肉 (kg)</div><div class="seg-grid">' + keys.map(k => '<div class="seg-cell ok"><div class="k">' + k[1] + '</div><div class="v">' + (sm[k[0]] == null ? '—' : fmtNum(sm[k[0]], 1)) + '<small> kg</small></div></div>').join('') + '</div></div>';
-    seg.innerHTML = '<div class="card" style="margin-top:14px"><h2>🧍 节段分析 <span class="sub">左右对比 · 新秤报告字段</span></h2>' + sh + '</div>';
-  } else {
-    seg.innerHTML = '';
-  }
+  renderSegmentalCard(latest);
 
   // charts
   ['weight', 'bodyFat', 'fatMass', 'muscleMass'].forEach(m => {
@@ -1389,6 +1408,129 @@ function renderBodyPage() {
   hist.innerHTML = '<table class="tbl"><thead><tr><th>日期</th><th>设备</th><th>体重</th><th>体脂率</th><th>脂肪量</th><th>肌肉量</th><th>骨骼肌</th><th>内脏脂肪</th><th>备注</th></tr></thead><tbody>' +
     rows.map(r => '<tr><td><b>' + r.date + '</b></td><td>' + esc(deviceName(r.deviceId)) + '</td><td>' + fmtNum(r.weight, 1) + '</td><td>' + (r.bodyFat == null ? '—' : fmtNum(r.bodyFat, 1) + '%') + '</td><td>' + (r.fatMass == null ? '—' : fmtNum(r.fatMass, 1)) + '</td><td>' + (r.muscleMass == null ? '—' : fmtNum(r.muscleMass, 1)) + '</td><td>' + (r.skeletalMuscle == null ? '—' : fmtNum(r.skeletalMuscle, 1)) + '</td><td>' + (r.visceralFat == null ? '—' : fmtNum(r.visceralFat, 1)) + '</td><td style="white-space:normal;max-width:220px;color:var(--muted);font-size:11px">' + esc(r.note || '') + '</td></tr>').join('') +
     '</tbody></table>';
+}
+
+/* =========================================================
+   节段分析（立体人体图）
+   ========================================================= */
+const SEG_DEFS = [
+  { key: 'leftArm', name: '左上肢', x: 100, y: 112, anchor: 'end', lx1: 108, lx2: 122, ly: 132, dot: [126, 132] },
+  { key: 'rightArm', name: '右上肢', x: 260, y: 112, anchor: 'start', lx1: 252, lx2: 238, ly: 132, dot: [234, 132] },
+  { key: 'trunk', name: '躯干', x: 270, y: 194, anchor: 'start', lx1: 264, lx2: 220, ly: 207, dot: [216, 207] },
+  { key: 'leftLeg', name: '左下肢', x: 100, y: 322, anchor: 'end', lx1: 108, lx2: 140, ly: 338, dot: [146, 338] },
+  { key: 'rightLeg', name: '右下肢', x: 260, y: 322, anchor: 'start', lx1: 252, lx2: 220, ly: 338, dot: [214, 338] }
+];
+const SEG_PATHS = {
+  leftArm: 'M146 86 C134 88 126 96 122 110 C118 126 117 140 113 156 C109 172 102 190 97 208 C93 222 89 236 88 246 C87 254 94 258 101 256 C108 253 109 246 111 238 C116 222 122 206 127 190 C132 174 137 160 140 146 C142 136 145 124 150 112 Z',
+  trunk: 'M180 80 C169 80 157 83 148 89 C140 94 136 104 137 116 C139 132 146 148 148 164 C150 178 147 192 142 206 C139 216 144 230 156 236 C164 240 172 241 180 241 C188 241 196 240 204 236 C216 230 221 216 218 206 C213 192 210 178 212 164 C214 148 221 132 223 116 C224 104 220 94 212 89 C203 83 191 80 180 80 Z',
+  leftLeg: 'M145 224 C135 238 130 254 130 274 C130 292 135 302 136 316 C137 330 132 342 132 358 C132 372 136 382 137 394 C135 400 131 408 134 414 L160 414 C165 410 163 400 160 392 C157 380 159 364 163 348 C168 328 174 306 177 284 C179 270 180 254 180 242 C170 240 157 234 145 224 Z'
+};
+
+function segNum(obj, k) {
+  return obj && obj[k] != null && isFinite(obj[k]) ? Number(obj[k]) : null;
+}
+
+function renderSegmental(latest) {
+  const sf = latest.segmentalFat, sm = latest.segmentalMuscle;
+  if (!sf && !sm) return '';
+  const isFat = state.segMetric === 'fat';
+  const active = isFat ? sf : sm;
+  const other = isFat ? sm : sf;
+  const focus = state.segFocus;
+  const mainColor = isFat ? '#D9780A' : '#0D8551';
+  const softColor = isFat ? '#FFB23F' : '#2FBF7A';
+  const gradId = isFat ? 'segGradFat' : 'segGradMuscle';
+  const glowId = isFat ? 'segGlowFat' : 'segGlowMuscle';
+  let sumFat = 0, sumMus = 0;
+  SEG_DEFS.forEach(s => { const a = segNum(sf, s.key), b = segNum(sm, s.key); if (a != null) sumFat += a; if (b != null) sumMus += b; });
+
+  let svg = '<svg viewBox="0 0 360 432" role="img" aria-label="节段分析人体图">';
+  svg += '<defs>' +
+    '<radialGradient id="segGradFat" cx="36%" cy="28%" r="82%"><stop offset="0%" stop-color="#FFE4AB"/><stop offset="42%" stop-color="#FFB23F"/><stop offset="100%" stop-color="#D9780A"/></radialGradient>' +
+    '<radialGradient id="segGradMuscle" cx="36%" cy="28%" r="82%"><stop offset="0%" stop-color="#9AF0C2"/><stop offset="42%" stop-color="#2FBF7A"/><stop offset="100%" stop-color="#0D8551"/></radialGradient>' +
+    '<linearGradient id="segBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eef1f7"/><stop offset="100%" stop-color="#d6dce9"/></linearGradient>' +
+    '<filter id="segShadow" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1d2433" flood-opacity="0.18"/></filter>' +
+    '<filter id="segGlowFat" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#FFB23F" flood-opacity="0.85"/></filter>' +
+    '<filter id="segGlowMuscle" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#2FBF7A" flood-opacity="0.85"/></filter>' +
+    '<filter id="segSoft"><feGaussianBlur stdDeviation="7"/></filter>' +
+    '</defs>';
+  svg += '<ellipse cx="180" cy="421" rx="92" ry="9" fill="#1d2433" opacity="0.13" filter="url(#segSoft)"/>';
+  svg += '<g fill="url(#segBase)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="180" cy="40" rx="17" ry="21"/><path d="M170 56 L170 82 Q180 90 190 82 L190 56 Z"/></g>';
+  function part(dKey, segKey, mirrored) {
+    const d = SEG_PATHS[dKey];
+    if (!d) return '';
+    const cls = 'seg-part' + (focus && focus !== segKey ? ' dim' : '');
+    const f = focus === segKey ? ' filter="url(#' + glowId + ')"' : '';
+    const p = '<path class="' + cls + '" data-seg="' + segKey + '" d="' + d + '" fill="url(#' + gradId + ')" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"' + f + '/>';
+    return mirrored ? '<g transform="translate(360 0) scale(-1 1)">' + p + '</g>' : p;
+  }
+  svg += '<g filter="url(#segShadow)">' + part('leftLeg', 'leftLeg', false) + part('leftLeg', 'rightLeg', true) + part('leftArm', 'leftArm', false) + part('leftArm', 'rightArm', true) + part('trunk', 'trunk', false) + '</g>';
+
+  SEG_DEFS.forEach(s => {
+    const v = segNum(active, s.key);
+    const ov = segNum(other, s.key);
+    const dim = focus && focus !== s.key ? ' dim' : '';
+    svg += '<g class="seg-label' + dim + '" data-seg="' + s.key + '">' +
+      '<line x1="' + s.lx1 + '" y1="' + s.ly + '" x2="' + s.lx2 + '" y2="' + s.ly + '" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>' +
+      '<line x1="' + s.lx1 + '" y1="' + s.ly + '" x2="' + s.lx2 + '" y2="' + s.ly + '" stroke="#cfd5e1" stroke-width="1.3" stroke-dasharray="2 3"/>' +
+      '<circle cx="' + s.dot[0] + '" cy="' + s.dot[1] + '" r="3.4" fill="' + softColor + '" stroke="#fff" stroke-width="1.6"/>' +
+      '<text x="' + s.x + '" y="' + s.y + '" text-anchor="' + s.anchor + '" font-size="12" font-weight="600" fill="#7a8296">' + s.name + '</text>' +
+      '<text x="' + s.x + '" y="' + (s.y + 27) + '" text-anchor="' + s.anchor + '" font-size="23" font-weight="800" fill="' + mainColor + '">' + (v == null ? '—' : fmtNum(v, 1)) + '<tspan font-size="11" font-weight="600" fill="#7a8296" dx="2">kg</tspan></text>' +
+      (ov == null ? '' : '<text x="' + s.x + '" y="' + (s.y + 44) + '" text-anchor="' + s.anchor + '" font-size="11" fill="#9aa3b5">' + (isFat ? '肌肉 ' : '脂肪 ') + fmtNum(ov, 1) + ' kg</text>') +
+      '</g>';
+  });
+  svg += '</svg>';
+
+  let detail = '';
+  const fDef = focus ? SEG_DEFS.filter(x => x.key === focus)[0] : null;
+  if (fDef) {
+    const f = segNum(sf, fDef.key), m = segNum(sm, fDef.key);
+    let p2 = '';
+    if (f != null) p2 += '<span><i class="sdot" style="background:#FFB23F"></i>脂肪 <b>' + fmtNum(f, 1) + ' kg</b>' + (sumFat > 0 ? ' · 占节段 ' + fmtNum(f / sumFat * 100, 1) + '%' : '') + '</span>';
+    if (m != null) p2 += '<span><i class="sdot" style="background:#2FBF7A"></i>肌肉 <b>' + fmtNum(m, 1) + ' kg</b>' + (sumMus > 0 ? ' · 占节段 ' + fmtNum(m / sumMus * 100, 1) + '%' : '') + '</span>';
+    detail = '<div class="seg-detail focus"><b>' + fDef.name + '</b>' + p2 + '<span class="seg-tip">再点一次取消</span></div>';
+  } else {
+    detail = '<div class="seg-detail"><span>👆 点身体部位或数值看该节段占比</span><span class="seg-tip">节段合计 脂肪 <b>' + fmtNum(sumFat, 1) + ' kg</b> · 肌肉 <b>' + fmtNum(sumMus, 1) + ' kg</b></span></div>';
+  }
+  function balChip(label, l, r) {
+    if (l == null || r == null) return '';
+    const diff = Math.abs(l - r);
+    const pct = Math.max(l, r) > 0 ? diff / Math.max(l, r) * 100 : 0;
+    const ok = pct <= 5;
+    return '<div class="bal ' + (ok ? 'ok' : 'warn') + '"><div class="k">' + label + '</div><div class="v">' + (ok ? '均衡' : '有差异') + '</div><div class="s">左右差 ' + fmtNum(diff, 1) + ' kg</div></div>';
+  }
+  let bal = '';
+  bal += balChip('上肢均衡 · ' + (isFat ? '脂肪' : '肌肉'), segNum(active, 'leftArm'), segNum(active, 'rightArm'));
+  bal += balChip('下肢均衡 · ' + (isFat ? '脂肪' : '肌肉'), segNum(active, 'leftLeg'), segNum(active, 'rightLeg'));
+  bal += '<div class="bal"><div class="k">节段总量</div><div class="v">' + fmtNum(sumFat + sumMus, 1) + '<small> kg</small></div><div class="s">脂肪 ' + fmtNum(sumFat, 1) + ' · 肌肉 ' + fmtNum(sumMus, 1) + '</div></div>';
+
+  return '<div class="card" style="margin-top:14px">' +
+    '<h2>🧍 节段分析 <span class="sub">' + latest.date + ' · ' + esc(deviceName(latest.deviceId)) + '</span></h2>' +
+    '<div class="seg-head">' +
+      '<div class="seg-toggle">' +
+        '<button type="button" data-segmetric="fat"' + (isFat ? ' class="active"' : '') + '><i style="background:#FFB23F"></i>节段脂肪</button>' +
+        '<button type="button" data-segmetric="muscle"' + (!isFat ? ' class="active"' : '') + '><i style="background:#2FBF7A"></i>节段肌肉</button>' +
+      '</div>' +
+      '<span class="hint">立体人体图 · 点部位看详情</span>' +
+    '</div>' +
+    '<div class="seg-stage">' + svg + '</div>' +
+    detail +
+    '<div class="seg-balance">' + bal + '</div>' +
+  '</div>';
+}
+
+function renderSegmentalCard(latest) {
+  const seg = document.getElementById('bodySegmental');
+  if (!seg) return;
+  const html = renderSegmental(latest);
+  seg.innerHTML = html;
+  if (!html) return;
+  seg.querySelectorAll('[data-segmetric]').forEach(b => {
+    b.onclick = () => { state.segMetric = b.dataset.segmetric; state.segFocus = null; renderSegmentalCard(latest); };
+  });
+  seg.querySelectorAll('[data-seg]').forEach(el => {
+    el.onclick = () => { const k = el.dataset.seg; state.segFocus = state.segFocus === k ? null : k; renderSegmentalCard(latest); };
+  });
 }
 
 /* =========================================================
