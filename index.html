@@ -534,6 +534,7 @@ function shortDate(s) { return s ? s.slice(5).replace('-', '/') : ''; }
 function fmtNum(n, d) {
   if (n == null || n === '' || isNaN(Number(n))) return '—';
   const v = Number(n);
+  if (d === 'auto') return Number.isInteger(v) ? String(v) : v.toFixed(1);
   if (d != null) return v.toFixed(d);
   return String(Math.round(v * 100) / 100);
 }
@@ -578,7 +579,7 @@ async function boot() {
     normalizeLogs();
     state.body = state.bodyRaw.map(deriveBody).sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
     const latest = state.body.length ? state.body[state.body.length - 1] : null;
-    state.device = latest ? latest.deviceId : 'all';
+    state.device = 'all';
     bindEvents();
     renderAll();
     const initial = (location.hash || '').replace('#', '');
@@ -729,7 +730,7 @@ function renderBodyMetricChart(canvasId, metric, legendId, opts) {
   opts = opts || {};
   const grouped = {};
   state.body.forEach(r => {
-    if (state.device !== 'all' && r.deviceId !== state.device) return;
+    if (!opts.ignoreDevice && state.device !== 'all' && r.deviceId !== state.device) return;
     if (r[metric] == null || !isFinite(r[metric])) return;
     if (!grouped[r.deviceId]) grouped[r.deviceId] = [];
     grouped[r.deviceId].push({ x: r.date, y: Math.round(r[metric] * 100) / 100 });
@@ -873,7 +874,8 @@ function renderOverviewStats() {
     const ago = addDays(latest.date, -30);
     const prev = bodyValueBefore(metric, ago, dev);
     const cur = latest[metric];
-    if (prev == null || cur == null) return '<span class="flat">30 天 —</span>';
+    if (cur == null) return '<span class="flat">—</span>';
+    if (prev == null) return '<span class="flat">新设备基线</span><span>暂无同口径对比</span>';
     const d = cur - prev;
     const cls = Math.abs(d) < 0.05 ? 'flat' : (lowerBetter ? (d < 0 ? 'down' : 'up') : (d > 0 ? 'down' : 'up'));
     const arrow = Math.abs(d) < 0.05 ? '→' : (d > 0 ? '↑' : '↓');
@@ -887,8 +889,8 @@ function renderOverviewStats() {
 }
 
 function renderOverviewCharts() {
-  renderBodyMetricChart('chart-overview-weight', 'weight', 'legend-weight', { unit: ' kg' });
-  renderBodyMetricChart('chart-overview-bodyFat', 'bodyFat', 'legend-bodyFat', { unit: '%' });
+  renderBodyMetricChart('chart-overview-weight', 'weight', 'legend-weight', { unit: ' kg', ignoreDevice: true });
+  renderBodyMetricChart('chart-overview-bodyFat', 'bodyFat', 'legend-bodyFat', { unit: '%', ignoreDevice: true });
   renderTrainingFreqChart();
   renderSleepChart();
   renderInsights();
@@ -969,6 +971,13 @@ function renderInsights() {
   const latest = latestBody('all');
   if (latest) {
     const dev = latest.deviceId;
+    const devCount = state.body.filter(r => r.deviceId === dev).length;
+    if (devCount <= 1) {
+      items.push({
+        cls: 'good',
+        text: '<b>新设备基线：</b>' + esc(deviceName(dev)) + ' 于 ' + latest.date + ' 建立基线——体重 ' + fmtNum(latest.weight, 1) + ' kg · 体脂率 ' + (latest.bodyFat == null ? '—' : fmtNum(latest.bodyFat, 1) + '%') + ' · 脂肪量 ' + (latest.fatMass == null ? '—' : fmtNum(latest.fatMass, 1) + ' kg') + ' · 肌肉量 ' + (latest.muscleMass == null ? '—' : fmtNum(latest.muscleMass, 1) + ' kg') + '。旧秤数据已归档为历史,不跨设备比较绝对值;后续看同设备的 7 日均值趋势。'
+      });
+    }
     const ago30 = addDays(latest.date, -30);
     const w30 = bodyValueBefore('weight', ago30, dev);
     if (w30 != null) {
@@ -1296,7 +1305,7 @@ function renderBodyPage() {
       noticeHtml = '<div class="notice blue">📡 <div><b>' + esc(d.name) + '</b> · ' + esc(d.type || '') + ' · ' + esc(d.note) + '</div></div>';
     }
   } else {
-    noticeHtml = '<div class="notice blue">📡 <div><b>设备隔离：</b>不同体脂秤的算法不同，旧秤与米家 S800 的绝对值不可直接比较；趋势图按设备分开绘制，默认只显示当前设备。</div></div>';
+    noticeHtml = '<div class="notice blue">📡 <div><b>设备隔离：</b>不同体脂秤的算法不同，旧秤与米家 S800 的绝对值不可直接比较；趋势图按设备分开绘制、不跨设备连线，点上方设备可只看单台。</div></div>';
   }
   notice.innerHTML = noticeHtml;
 
@@ -1318,6 +1327,7 @@ function renderBodyPage() {
   }
   function prevWith(metric) {
     for (let i = filtered.length - 2; i >= 0; i--) {
+      if (filtered[i].deviceId !== latest.deviceId) continue;
       if (filtered[i][metric] != null && isFinite(filtered[i][metric])) return filtered[i];
     }
     return null;
@@ -1343,11 +1353,15 @@ function renderBodyPage() {
     ['🔥 基础代谢', latest.bmr, 'kcal'],
     ['📏 腰臀比', latest.whr, ''],
     ['🎂 身体年龄', latest.bodyAge, '岁'],
-    ['🏆 身体得分', latest.bodyScore, '分']
+    ['🏆 身体得分', latest.bodyScore, '分'],
+    ['📏 身高', latest.height, 'cm'],
+    ['⚖️ 去脂体重', latest.fatFreeMass, 'kg'],
+    ['🦴 骨骼肌指数', latest.smi, ''],
+    ['🍽️ 建议热量', latest.recommendedKcal, 'kcal']
   ].filter(x => x[1] != null);
   let html = '<div class="stat-grid">' + cards.join('') + '</div>';
   if (extra.length) {
-    html += '<div class="grid g-4" style="margin-top:10px">' + extra.map(x => '<div class="kv"><div class="k">' + x[0] + '</div><div class="v">' + fmtNum(x[1], 1) + '<small> ' + x[2] + '</small></div></div>').join('') + '</div>';
+    html += '<div class="grid g-4" style="margin-top:10px">' + extra.map(x => '<div class="kv"><div class="k">' + x[0] + '</div><div class="v">' + fmtNum(x[1], 'auto') + '<small> ' + x[2] + '</small></div></div>').join('') + '</div>';
   }
   if (latest.note) html += '<div class="notice" style="margin-top:10px">📝 <div>' + esc(latest.note) + '</div></div>';
   snap.innerHTML = '<div class="card" style="margin-top:12px"><h2>📸 最新身体成分 <span class="sub">' + latest.date + ' · ' + esc(deviceName(latest.deviceId)) + '</span></h2>' + html + '</div>';

@@ -295,5 +295,46 @@
     "fatMass": 22.8,
     "muscleMass": 59.1,
     "note": ""
+  },
+  {
+    "date": "2026-12-18",
+    "deviceId": "xiaomi_s800",
+    "height": 173,
+    "weight": 85.05,
+    "bmi": 28.4,
+    "bodyFatPct": 31.1,
+    "fatMass": 26.4,
+    "muscleMass": 55.4,
+    "musclePct": 65.2,
+    "skeletalMuscle": 31.8,
+    "protein": 11.4,
+    "proteinPct": 13.4,
+    "bodyWater": 43.4,
+    "bodyWaterPct": 51.1,
+    "boneMineral": 3.2,
+    "boneMineralPct": 3.8,
+    "visceralFat": 11.0,
+    "whr": 0.9,
+    "bodyAge": 33,
+    "smi": 8.1,
+    "recommendedKcal": 2372,
+    "bmr": 1636,
+    "fatFreeMass": 58.6,
+    "bodyScore": 72,
+    "segmentalFat": {
+      "leftArm": 1.8,
+      "rightArm": 1.8,
+      "trunk": 13.8,
+      "leftLeg": 3.8,
+      "rightLeg": 3.9
+    },
+    "segmentalMuscle": {
+      "leftArm": 3.0,
+      "rightArm": 3.0,
+      "trunk": 25.7,
+      "leftLeg": 9.0,
+      "rightLeg": 9.0
+    },
+    "note": "正确身高 173cm 重算;米家八电极 S800 基线(2026-12-18)"
   }
 ]
