@@ -252,7 +252,8 @@
       "name": "哑铃肩上推举",
       "aliases": [
         "哑铃肩上推举",
-        "哑铃肩推"
+        "哑铃肩推",
+        "哑铃推举"
       ],
       "groupId": "shoulders",
       "groupName": "肩",
@@ -278,7 +279,8 @@
       "id": "shoulders-cable-press",
       "name": "绳索肩推",
       "aliases": [
-        "绳索肩推"
+        "绳索肩推",
+        "龙门架肩推"
       ],
       "groupId": "shoulders",
       "groupName": "肩",
@@ -1083,7 +1085,11 @@
       "aliases": [
         "蝴蝶机夹胸",
         "下位蝴蝶胸肌训练器",
-        "蝴蝶机"
+        "蝴蝶机",
+        "下位式蝴蝶胸肌训练",
+        "下位蝴蝶式胸肌训练器",
+        "下位式蝴蝶胸肌训练器",
+        "下位蝴蝶式胸肌训练"
       ],
       "groupId": "chest",
       "groupName": "胸",
@@ -1310,6 +1316,33 @@
         "warmup-shoulder",
         "warmup-arm-circles",
         "warmup-chest-open"
+      ]
+    },
+    {
+      "id": "shoulders-cable-front-raise",
+      "name": "龙门架肩前举",
+      "aliases": [
+        "龙门架肩前举",
+        "绳索肩前举",
+        "肩前举"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "龙门架",
+      "gif": "assets/exercises/cable-shoulder-press.gif",
+      "gifNote": "GIF 为绳索肩推示范;肩前举为直臂由体前抬至肩高,肘微屈固定",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束",
+      "cue": "绳索调至低位,直臂由体前向上抬至肩高,前束发力,下放控制。",
+      "key": "肘微屈固定、不耸肩、身体不后仰借力;抬到肩高即可,不用过顶。",
+      "mistake": "用腰后仰甩起、耸肩、屈肘变成推举。",
+      "when": "龙门架调低位,补充前束/上胸前侧",
+      "alternatives": [
+        "shoulders-db-press",
+        "shoulders-cable-press",
+        "shoulders-barbell-press"
       ]
     }
   ]
