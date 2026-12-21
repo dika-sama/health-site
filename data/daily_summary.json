@@ -620,5 +620,225 @@
     "restingHR": 52,
     "respRate": 15.4,
     "sleepHours": 5.55
+  },
+  "2026-11-30": {
+    "steps": 25236,
+    "distance": 16.59,
+    "basalEnergy": 2143.07,
+    "activeEnergy": 712.71,
+    "exerciseMin": 78,
+    "restingHR": 65.0,
+    "respRate": 15.1,
+    "sleepHours": 6.8
+  },
+  "2026-12-01": {
+    "steps": 24701,
+    "distance": 15.16,
+    "basalEnergy": 2100.78,
+    "activeEnergy": 606.09,
+    "exerciseMin": 46,
+    "restingHR": 58.0,
+    "respRate": 16.2,
+    "sleepHours": 4.56
+  },
+  "2026-12-02": {
+    "steps": 27006,
+    "distance": 16.39,
+    "basalEnergy": 2102.95,
+    "activeEnergy": 660.87,
+    "exerciseMin": 51,
+    "restingHR": 58.0,
+    "respRate": 15.5,
+    "sleepHours": 6.92
+  },
+  "2026-12-03": {
+    "steps": 22637,
+    "distance": 13.53,
+    "basalEnergy": 2098.36,
+    "activeEnergy": 594.88,
+    "exerciseMin": 56,
+    "restingHR": 52.0,
+    "respRate": 14.7,
+    "sleepHours": 6.23
+  },
+  "2026-12-04": {
+    "steps": 9763,
+    "distance": 5.97,
+    "basalEnergy": 2110.4,
+    "activeEnergy": 406.73,
+    "exerciseMin": 3,
+    "restingHR": 54.0,
+    "respRate": 16.0,
+    "sleepHours": 5.26
+  },
+  "2026-12-05": {
+    "steps": 8999,
+    "distance": 5.51,
+    "basalEnergy": 2047.5,
+    "activeEnergy": 370.54,
+    "exerciseMin": 2,
+    "restingHR": 59.0,
+    "respRate": 15.1,
+    "sleepHours": 6.79
+  },
+  "2026-12-06": {
+    "steps": 22960,
+    "distance": 13.53,
+    "basalEnergy": 2128.4,
+    "activeEnergy": 578.07,
+    "exerciseMin": 5,
+    "restingHR": 57.0,
+    "respRate": 16.3,
+    "sleepHours": 6.21
+  },
+  "2026-12-07": {
+    "steps": 18471,
+    "distance": 10.94,
+    "basalEnergy": 2086.28,
+    "activeEnergy": 535.75,
+    "exerciseMin": 39,
+    "restingHR": 48.0,
+    "respRate": 15.8,
+    "sleepHours": 5.18
+  },
+  "2026-12-08": {
+    "steps": 8710,
+    "distance": 5.37,
+    "basalEnergy": 2046.96,
+    "activeEnergy": 372.12,
+    "exerciseMin": 6,
+    "restingHR": 57.0,
+    "respRate": 15.6,
+    "sleepHours": 6.49
+  },
+  "2026-12-09": {
+    "steps": 22256,
+    "distance": 13.09,
+    "basalEnergy": 2051.96,
+    "activeEnergy": 576.04,
+    "exerciseMin": 52,
+    "restingHR": 55.0,
+    "respRate": 15.6,
+    "sleepHours": 6.63
+  },
+  "2026-12-10": {
+    "steps": 18859,
+    "distance": 10.74,
+    "basalEnergy": 2181.05,
+    "activeEnergy": 535.11,
+    "exerciseMin": 11,
+    "restingHR": 61.0,
+    "respRate": 15.5,
+    "sleepHours": 6.39
+  },
+  "2026-12-11": {
+    "steps": 16236,
+    "distance": 9.81,
+    "basalEnergy": 1976.48,
+    "activeEnergy": 435.71,
+    "exerciseMin": 32,
+    "restingHR": 55.0,
+    "respRate": 16.0,
+    "sleepHours": 5.24
+  },
+  "2026-12-12": {
+    "steps": 18925,
+    "distance": 10.79,
+    "basalEnergy": 2014.37,
+    "activeEnergy": 480.22,
+    "exerciseMin": 21,
+    "restingHR": 57.0,
+    "respRate": 15.2,
+    "sleepHours": 8.44
+  },
+  "2026-12-13": {
+    "steps": 8788,
+    "distance": 5.37,
+    "basalEnergy": 2082.25,
+    "activeEnergy": 421.44,
+    "exerciseMin": 5,
+    "restingHR": 60.0,
+    "respRate": 15.3,
+    "sleepHours": 6.09
+  },
+  "2026-12-14": {
+    "steps": 13896,
+    "distance": 8.44,
+    "basalEnergy": 1997.23,
+    "activeEnergy": 373.81,
+    "exerciseMin": 33,
+    "restingHR": 52.0,
+    "respRate": 15.3,
+    "sleepHours": 5.71
+  },
+  "2026-12-15": {
+    "steps": 13819,
+    "distance": 8.47,
+    "basalEnergy": 2092.0,
+    "activeEnergy": 481.21,
+    "exerciseMin": 27,
+    "restingHR": 58.0,
+    "respRate": 14.8,
+    "sleepHours": 6.08
+  },
+  "2026-12-16": {
+    "steps": 18322,
+    "distance": 10.89,
+    "basalEnergy": 2072.48,
+    "activeEnergy": 506.38,
+    "exerciseMin": 37,
+    "restingHR": 59.0,
+    "respRate": 15.3,
+    "sleepHours": 4.94
+  },
+  "2026-12-17": {
+    "steps": 18071,
+    "distance": 10.72,
+    "basalEnergy": 1953.7,
+    "activeEnergy": 447.78,
+    "exerciseMin": 46,
+    "restingHR": 49.0,
+    "respRate": 15.0,
+    "sleepHours": 4.96
+  },
+  "2026-12-18": {
+    "steps": 17526,
+    "distance": 10.24,
+    "basalEnergy": 2069.96,
+    "activeEnergy": 524.05,
+    "exerciseMin": 18,
+    "restingHR": 60.0,
+    "respRate": 14.9,
+    "sleepHours": 7.1
+  },
+  "2026-12-19": {
+    "steps": 15428,
+    "distance": 9.48,
+    "basalEnergy": 2077.75,
+    "activeEnergy": 489.53,
+    "exerciseMin": 6,
+    "restingHR": 58.0,
+    "respRate": 15.6,
+    "sleepHours": 7.12
+  },
+  "2026-12-20": {
+    "steps": 26940,
+    "distance": 15.82,
+    "basalEnergy": 2010.25,
+    "activeEnergy": 561.03,
+    "exerciseMin": 18,
+    "restingHR": 57.0,
+    "respRate": 15.1,
+    "sleepHours": 6.99
+  },
+  "2026-12-21": {
+    "steps": 4058,
+    "distance": 2.53,
+    "basalEnergy": 943.88,
+    "activeEnergy": 148.99,
+    "exerciseMin": 6,
+    "restingHR": 49.0,
+    "respRate": 15.3,
+    "sleepHours": 6.43
   }
 }

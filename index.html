@@ -839,6 +839,10 @@ function latestBody(deviceId) {
   const arr = state.body.filter(r => !deviceId || deviceId === 'all' || r.deviceId === deviceId);
   return arr.length ? arr[arr.length - 1] : null;
 }
+function firstBody(deviceId) {
+  const arr = state.body.filter(r => !deviceId || deviceId === 'all' || r.deviceId === deviceId);
+  return arr.length ? arr[0] : null;
+}
 function bodyValueBefore(metric, date, deviceId) {
   let val = null;
   state.body.forEach(r => {
@@ -856,7 +860,10 @@ function renderOverviewHero() {
   const w = latest.weight;
   const ago = addDays(latest.date, -30);
   const prevW = bodyValueBefore('weight', ago, latestDev);
-  const dW = (prevW != null && w != null) ? w - prevW : null;
+  const baseW = firstBody(latestDev);
+  const useBase = prevW == null && baseW && baseW.date !== latest.date && baseW.weight != null;
+  const dW = (prevW != null && w != null) ? w - prevW : ((useBase && w != null) ? w - baseW.weight : null);
+  const dWLabel = prevW != null ? '30 天 ' : (useBase ? '较 ' + shortDate(baseW.date) + ' ' : '');
   const goal = (state.goals || []).find(g => g.metric === 'weight');
   let pct = null, remain = null;
   if (goal && goal.from !== goal.to && w != null) {
@@ -880,7 +887,7 @@ function renderOverviewHero() {
       '<div class="hero-kicker">CUTTING · 2026-10 → 2027-03</div>' +
       '<h2>当前体重与目标进度</h2>' +
       '<div class="hero-weight"><span class="big">' + fmtNum(w, 1) + '</span><span class="unit">kg</span>' +
-        (dW == null ? '' : '<span class="delta">30 天 ' + (dW > 0 ? '+' : '') + fmtNum(dW, 1) + ' kg</span>') +
+        (dW == null ? '' : '<span class="delta">' + dWLabel + (dW > 0 ? '+' : '') + fmtNum(dW, 1) + ' kg</span>') +
       '</div>' +
       '<div class="hero-meta">' +
         '<span>体脂率 <b>' + (latest.bodyFat == null ? '—' : fmtNum(latest.bodyFat, 1) + '%') + '</b></span>' +
@@ -904,13 +911,15 @@ function renderOverviewStats() {
   function deltaOf(metric, lowerBetter) {
     const ago = addDays(latest.date, -30);
     const prev = bodyValueBefore(metric, ago, dev);
+    const base = firstBody(dev);
     const cur = latest[metric];
     if (cur == null) return '<span class="flat">—</span>';
-    if (prev == null) return '<span class="flat">新设备基线</span><span>暂无同口径对比</span>';
-    const d = cur - prev;
+    if (prev == null && (!base || base.date === latest.date || base[metric] == null)) return '<span class="flat">新设备基线</span><span>暂无同口径对比</span>';
+    const d = prev != null ? cur - prev : cur - base[metric];
+    const label = prev != null ? '30 天变化' : '较 ' + shortDate(base.date) + ' 基线';
     const cls = Math.abs(d) < 0.05 ? 'flat' : (lowerBetter ? (d < 0 ? 'down' : 'up') : (d > 0 ? 'down' : 'up'));
     const arrow = Math.abs(d) < 0.05 ? '→' : (d > 0 ? '↑' : '↓');
-    return '<span class="' + cls + '">' + arrow + ' ' + (d > 0 ? '+' : '') + fmtNum(d, 1) + '</span><span>30 天变化</span>';
+    return '<span class="' + cls + '">' + arrow + ' ' + (d > 0 ? '+' : '') + fmtNum(d, 1) + '</span><span>' + label + '</span>';
   }
   cards.push('<div class="stat-card accent"><div class="label">⚖️ 体重</div><div class="value">' + fmtNum(latest.weight, 1) + '<small>kg</small></div><div class="delta">' + deltaOf('weight', true) + '</div></div>');
   cards.push('<div class="stat-card blue"><div class="label">🫀 体脂率</div><div class="value">' + (latest.bodyFat == null ? '—' : fmtNum(latest.bodyFat, 1) + '<small>%</small>') + '</div><div class="delta">' + deltaOf('bodyFat', true) + '</div></div>');
@@ -1010,7 +1019,14 @@ function renderInsights() {
       });
     }
     const ago30 = addDays(latest.date, -30);
-    const w30 = bodyValueBefore('weight', ago30, dev);
+    let w30 = bodyValueBefore('weight', ago30, dev);
+    if (w30 == null) {
+      const b0 = firstBody(dev);
+      if (b0 && b0.date !== latest.date && b0.weight != null) {
+        const dw = latest.weight - b0.weight;
+        items.push({ cls: Math.abs(dw) < 0.05 ? '' : (dw < 0 ? 'good' : 'warn'), text: '<b>体重：</b>较 ' + b0.date + ' 基线 ' + (dw > 0 ? '+' : '') + fmtNum(dw, 1) + ' kg（' + (latest.date - b0.date === 0 ? '' : '同设备，间隔 ' + daysBetween(b0.date, latest.date) + ' 天') + '）。新秤刚建立基线，先看 7 日均值趋势，单日波动不作为结论。' });
+      }
+    }
     if (w30 != null) {
       const d = latest.weight - w30;
       const rate = d / 30 * 7;
