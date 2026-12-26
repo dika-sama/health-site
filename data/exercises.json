@@ -1344,6 +1344,33 @@
         "shoulders-cable-press",
         "shoulders-barbell-press"
       ]
+    },
+    {
+      "id": "shoulders-barbell-front-raise",
+      "name": "杠铃肩前举",
+      "aliases": [
+        "杠铃肩前举",
+        "杠铃前平举",
+        "杠铃前举"
+      ],
+      "groupId": "shoulders",
+      "groupName": "肩",
+      "equipment": "杠铃",
+      "gif": "assets/exercises/cable-shoulder-press.gif",
+      "gifNote": "GIF 为绳索肩推示范;肩前举为直臂由体前抬至肩高,肘微屈固定",
+      "sets": 3,
+      "reps": "10-12",
+      "rir": "2-3",
+      "muscle": "三角肌前束",
+      "cue": "双手与肩同宽握杠铃,直臂由体前抬至肩高,前束发力,下放控制。",
+      "key": "肘微屈固定、不耸肩、身体不后仰借力;抬到肩高即可,不用过顶。",
+      "mistake": "用腰后仰甩起、耸肩、屈肘变成推举。",
+      "when": "健身房有杠铃/直杆时,补充前束",
+      "alternatives": [
+        "shoulders-cable-front-raise",
+        "shoulders-db-press",
+        "shoulders-barbell-press"
+      ]
     }
   ]
 }
